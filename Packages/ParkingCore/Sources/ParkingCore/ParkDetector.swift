@@ -24,6 +24,12 @@ public struct ParkDetector: Sendable {
         public var reason: Reason
 
         public enum Reason: String, Sendable { case walkedAway, stationary }
+
+        public init(stoppedAt: Date, walkStartedAt: Date?, reason: Reason) {
+            self.stoppedAt = stoppedAt
+            self.walkStartedAt = walkStartedAt
+            self.reason = reason
+        }
     }
 
     public var configuration: Configuration

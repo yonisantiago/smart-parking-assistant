@@ -1,0 +1,6 @@
+// Copy to Config/Signing.local.xcconfig and fill in.
+// Team ID: Xcode > Settings > Accounts > (your Apple ID) > Team, or
+// developer.apple.com > Membership. A free "Personal Team" works too.
+DEVELOPMENT_TEAM = ABCDE12345
+// Any reverse-DNS prefix you control, e.g. com.yourname
+BUNDLE_ID_PREFIX = com.yourname

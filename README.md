@@ -1,2 +1,182 @@
-# smart-parking-assistant
-Multi level garage parking assistant that helps you see where you parked your car
+# Smart Parking Assistant
+
+A native iOS app (SwiftUI) with a Home Screen widget that remembers which floor of your garage you parked on. Drive in, park, walk away: the iPhone notices the arrival, measures how far up or down you drove with the barometer, and saves the floor. The widget shows it, so you never have to open the app.
+
+```
+PARKED
+P3
+Daily Garage
+Today · 8:42 AM
+```
+
+No account, no backend, no tracking. Everything is stored on the iPhone.
+
+## Contents
+
+- [Status](#status)
+- [Build, sign and install](#build-sign-and-install-on-your-iphone)
+- [First-time setup in the app](#first-time-setup-in-the-app)
+- [How detection works](#how-detection-works)
+- [What runs in the background](#what-runs-in-the-background-and-what-needs-the-app-open)
+- [Architecture](#architecture)
+- [Testing](#testing)
+- [Known limitations](#known-limitations)
+- [Remaining work](#remaining-work)
+
+## Status
+
+| Area | State |
+| --- | --- |
+| Garage setup (location, radius, floors, naming schemes, per-floor heights, entrance floor) | Done |
+| Calibration workflow (barometer, any order, re-calibration, reset) | Done |
+| Geofence arrival and departure, significant-change backup wake-up | Done |
+| Floor detection engine (barometer-led Bayesian fusion, confidence, ramps/elevator handling, drift model) | Done, unit-tested |
+| Learning from confirmed sessions | Done, unit-tested |
+| Parking sessions, history, manual entry and correction, spot number | Done |
+| Crash/termination recovery of an in-flight detection | Done |
+| Local notifications with "Parked on P3" action buttons | Done |
+| Widget: small, medium, large, Lock Screen (circular, rectangular, inline) | Done |
+| Interactive widget floor confirmation (App Intents) | Done |
+| Siri / Shortcuts "Where did I park?" | Done |
+| Real-garage field testing | **Not done yet**: needs your iPhone and garage. See [docs/FIELD_TESTING.md](docs/FIELD_TESTING.md) |
+
+The core logic (`Packages/ParkingCore`) is built and tested with `swift test`. The iOS app and widget are built for the iOS Simulator by GitHub Actions on every push (see `.github/workflows/build.yml`).
+
+## Build, sign and install on your iPhone
+
+You need a Mac with Xcode 16 or newer, and an iPhone on iOS 17 or newer (an iPhone 15 Pro Max is ideal: it has the barometer and the motion coprocessor).
+
+1. **Clone the repository** on your Mac.
+
+2. **Set your signing identity.** Copy the example file and edit it:
+
+   ```sh
+   cp Config/Signing.local.xcconfig.example Config/Signing.local.xcconfig
+   ```
+
+   - `DEVELOPMENT_TEAM`: your Team ID. In Xcode, open *Settings > Accounts*, add your Apple ID, and select it; the Team ID is shown there (or at developer.apple.com > Membership).
+   - `BUNDLE_ID_PREFIX`: any reverse-DNS prefix you own, such as `com.yourname`. Bundle IDs become `com.yourname.smartparking` and `com.yourname.smartparking.widget`, and the App Group becomes `group.com.yourname.smartparking`.
+
+   This file is git-ignored, so your Team ID never ends up in the repository.
+
+3. **Open the project**: `open SmartParking.xcodeproj`. The project is generated from `project.yml` with [XcodeGen](https://github.com/yonaskolb/XcodeGen). It is committed, so you don't need XcodeGen unless you change `project.yml` (then run `brew install xcodegen && xcodegen generate`).
+
+4. **Check signing.** Select the project, then the `SmartParking` target, *Signing & Capabilities*. Your team should be selected, with the *App Groups* capability showing `group.<your prefix>.smartparking`. Do the same for the `ParkingWidgetExtension` target. With automatic signing, Xcode registers the IDs and App Group for you.
+
+5. **Prepare the iPhone.** Connect it by cable, unlock it, and tap *Trust*. Turn on *Settings > Privacy & Security > Developer Mode* and restart when asked.
+
+6. **Run.** Choose your iPhone as the run destination and press Run (⌘R). The first time, iOS may ask you to trust the developer: *Settings > General > VPN & Device Management*, then your Apple ID, then *Trust*.
+
+**Free Apple ID versus paid Developer Program.** With a free (Personal Team) account, apps installed from Xcode stop launching after 7 days and must be re-installed from Xcode. With the paid Apple Developer Program ($99/year) they last a year, and you can use TestFlight. If Xcode reports that App Groups are not available for your team, the app still works, but the widget can't read its data; the app's Settings screen shows "App Group missing" in that case.
+
+## First-time setup in the app
+
+1. **Permissions.** The onboarding asks for Location, Motion & Fitness and Notifications. For automation, Location must be **Always** with **Precise Location** on. iOS first offers "Allow While Using", then asks about "Always" later (the app asks when you save a garage). You can also set it in *Settings > Smart Parking > Location*.
+2. **Add your garage** (Garages tab, +) **while standing at the car entrance**, and tap *Use current location*. Set the number of floors, how many are below the entrance, and the naming (P1/P2, B1/G/L1, L1/L2, numbers or custom). Rename floors freely.
+3. **Calibrate** (garage screen, *Calibrate floors*). Start on the entrance floor, then go to each floor (walking, stairs, elevator or driving), hold still and tap *Record*. A few seconds per floor; do it in one go so weather doesn't shift the readings. Floors can be calibrated in any order and on different days (start a later run from any calibrated floor).
+4. **Add the widget**: long-press the Home Screen, *Edit > Add Widget*, search "Smart Parking", choose **Medium**.
+5. **Don't force-quit the app** from the App Switcher. iOS does not wake apps the user swiped away until they are opened again, so detection would silently stop. Leaving it in the background costs no battery.
+
+After that, nothing needs to be opened. When the floor is uncertain you get a notification with buttons for the likely floors, and the widget shows the same buttons.
+
+## How detection works
+
+```
+ geofence entry ──► recently driving? ──no──► ignore (e.g. walking back to the car)
+ (iOS wakes app)         │yes
+                         ▼
+   start: location updates (keeps the app alive), barometer ~1 Hz, activity recognition
+                         │
+   baseline = barometer reading when the car is within the entrance radius
+                         │
+   record trace: pressure, relative altitude, GPS, motion state  ──► checkpoint every 15 s
+                         │
+   ParkDetector: driving → stopped → walking ≥ 20 s (or still ≥ 3 min)
+                         │
+   parked height = median altitude in the 20 s before the car stopped − baseline
+                         │                       (walking, stairs and elevator rides after
+                         ▼                        the stop are excluded)
+   FloorDetectionEngine: Gaussian likelihood per floor × weak history prior
+                         │
+        confidence ≥ 80% ──► "Parked on P3" (auto-detected)
+        otherwise       ──► "Floor uncertain — tap to confirm" + notification buttons
+                         │
+   stop all sensors, save session, reload widget
+```
+
+Key design decisions:
+
+- **The barometer measures height differences, never absolute height.** Absolute pressure changes with the weather by the equivalent of hundreds of metres, so it can't be compared across days. Each detection zeroes itself at the garage entrance, and floor references are stored as heights relative to the entrance floor. Over the few minutes of a detection, weather drift is small (modelled as 0.06 m/min of extra uncertainty).
+- **The floor is measured when the car stops, not when you're last seen.** You often take an elevator or stairs after parking; the detector uses the readings from before you started walking.
+- **Floors are not assumed evenly spaced.** Each floor has its own reference height and uncertainty: calibrated (measured), learned (from confirmed sessions), configured (typed in), or a spacing estimate as the last resort.
+- **Uncertainty is shown, never hidden.** Split levels or overlapping floors, a late baseline, a reading far from any floor, or a history-only guess all reduce confidence below the auto-accept threshold, so the session is "uncertain" and you're asked. An uncertain floor is never shown as confirmed.
+- **It learns.** Each floor you confirm (in the app, widget or notification) adds a measurement for that floor, unless it's an obvious outlier.
+- **GPS altitude is supplementary.** It's used only when its vertical accuracy is good (≤ 12 m), which is rare indoors, so in practice the barometer decides.
+
+## What runs in the background and what needs the app open
+
+| Feature | Runs without opening the app? | Notes |
+| --- | --- | --- |
+| Arrival detection (geofence) | Yes | Needs Location "Always". iOS wakes the app; not after a force-quit. Geofence events can be delayed by up to a minute or two, especially with weak signal. |
+| Backup wake-up (significant location change) | Yes | Cell/Wi-Fi based, coarse; catches arrivals the geofence missed. |
+| Barometer and activity recording during a detection | Yes, for its duration | Kept alive by active location updates (blue indicator shows). `CMAltimeter` itself cannot wake or run a suspended app. Limited to 30 minutes per detection. |
+| Floor estimation and saving | Yes | |
+| Notifications and their floor buttons | Yes | |
+| Widget display and refresh | Yes | WidgetKit decides when to redraw; usually within seconds of a change, never guaranteed. |
+| Widget floor confirmation buttons | Yes | Runs the App Intent without opening the app. |
+| Recovering a detection after iOS terminated the app | Partly | The saved trace is analysed at the next launch or background refresh. If the trace stops before the park moment, the result is marked uncertain. |
+| Garage setup and calibration | No, app open | Calibration reads the barometer live. |
+| Departure detection | Yes | Only a departure by car ends a session; walking out of the radius does not. |
+
+## Architecture
+
+```
+SmartParking (app target)              ParkingWidgetExtension
+  App/Sources/Services/*  ─┐              Widget/Sources/ParkingWidget.swift
+  App/Sources/Views/*      ├─ Shared/ (AppConfig, Theme, App Intents) ─┤
+  App/Sources/Support/*   ─┘                                            │
+                 └──────────── ParkingCore (Swift package) ◄────────────┘
+                 models · JSON store in App Group · detection engine · widget state
+```
+
+| Component | File | Role |
+| --- | --- | --- |
+| LocationManager | `App/Sources/Services/LocationManager.swift` | Geofences (`CLCircularRegion`), significant changes, short location bursts with `CLBackgroundActivitySession` |
+| MotionSensorManager | `App/Sources/Services/MotionSensorManager.swift` | `CMMotionActivityManager` live updates and history queries |
+| BarometerManager | `App/Sources/Services/BarometerManager.swift` | `CMAltimeter` relative altitude, pressure, absolute altitude |
+| FloorDetectionEngine | `Packages/ParkingCore/.../FloorDetectionEngine.swift` | Fusion, floor probabilities, confidence; `DetectionAnalyzer` runs the whole pipeline |
+| Park detection, trace analysis | `ParkDetector.swift`, `AltitudeTrace.swift` | When the car stopped; ramps, elevators, baseline |
+| GarageCalibrationManager | `App/Sources/Services/GarageCalibrationManager.swift` + `CalibrationRun.swift` | Calibration workflow |
+| ParkingSessionManager | `App/Sources/Services/ParkingSessionManager.swift` | Confirm, correct, manual entry, delete |
+| ParkingDetectionCoordinator | `App/Sources/Services/ParkingDetectionCoordinator.swift` | The automation: arrival → recording → finalize → notify; recovery |
+| WidgetDataManager | `App/Sources/Services/WidgetDataManager.swift` | `WidgetCenter.shared.reloadAllTimelines()` after every change |
+| NotificationManager | `App/Sources/Services/NotificationManager.swift` | Local notifications with floor action buttons |
+| GarageManager | `App/Sources/Services/GarageManager.swift` | Garage CRUD, keeps geofences in sync |
+| Storage | `Packages/ParkingCore/.../ParkingStore.swift` | One JSON document in the App Group container |
+
+**Storage choice.** The data is tiny (a few garages, at most 500 sessions) and is written by three processes: the app, the widget extension and App Intents. A single JSON file with atomic writes and `NSFileCoordinator` is simpler and more robust across processes than SwiftData or Core Data here, needs no migrations framework, and lets the same code run in Linux unit tests. A corrupt file is backed up rather than silently discarded.
+
+**Swift language mode.** The targets compile in Swift 5 language mode, to avoid strict-concurrency churn across Xcode versions. Managers are `@MainActor`.
+
+## Testing
+
+- **Unit tests** (run anywhere with Swift 5.9+): `cd Packages/ParkingCore && swift test`. 20 tests cover simulated drives to every floor of an unevenly spaced garage, elevator rides after parking, weather drift, a missing GPS baseline, split levels, outliers, history-only guesses, short stops at the barrier, walking without driving, the shared store, the widget display states, deep links, duplicate prevention, drive-throughs, calibration runs and floor naming.
+- **CI**: every push runs the unit tests on Linux and builds the app and widget for the iOS Simulator on macOS.
+- **Field testing**: [docs/FIELD_TESTING.md](docs/FIELD_TESTING.md) lists the real-garage scenarios from the spec (ramps up and down, elevators, losing GPS, suspended or terminated app, restarts, stale widget) with what should happen in each.
+
+## Known limitations
+
+- **Force-quitting the app disables automation** until it's opened again (iOS policy, confirmed again on iOS 26).
+- **Arrival wake-ups can be late.** If iOS wakes the app after you've already driven up a ramp, the baseline can't be taken at the entrance. The app then uses the closest reliable GPS point and adds uncertainty, so the result will often be "uncertain" rather than wrong.
+- **The blue location indicator appears** for the few minutes of each detection. That's the price of keeping the barometer running in the background; iOS offers no quieter way.
+- **The first days rely on calibration.** Uncalibrated floors use the configured heights with wide uncertainty, so expect more "please confirm" prompts until you calibrate or confirm a few sessions.
+- **Widget refresh timing is up to iOS.** The app requests a reload after every change; the widget also rolls over by itself (detecting → timeout, parked → "last parked" after 16 hours) through its timeline.
+- **Barometer disturbances.** Opening a car door or sudden HVAC pressure changes can cause small spikes; the median over 20 seconds absorbs most of them.
+- Tesla integration isn't used, as specified; the app works with any car.
+
+## Remaining work
+
+- Field-test in your garage and tune thresholds (walking confirmation 20 s, stationary 3 min, auto-accept 80%) from real traces.
+- A debug export of the last detection trace (CSV) to make tuning easier.
+- A Live Activity for "Detecting parking floor…" on the Lock Screen (optional).
+- App Store items if you ever publish it: privacy manifest, App Store screenshots, a proper icon.

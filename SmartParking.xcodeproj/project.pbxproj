@@ -1,0 +1,692 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 77;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		0271B9816F9CD25F24C8CBDD /* ParkingWidget.swift in Sources */ = {isa = PBXBuildFile; fileRef = FAF5EEA9BDBE975E46CF6C9E /* ParkingWidget.swift */; };
+		04F170BF037913A137363B49 /* ParkingIntents.swift in Sources */ = {isa = PBXBuildFile; fileRef = C1702D3AEA35B1F4B7C90FA9 /* ParkingIntents.swift */; };
+		0A2BF564B71691F7584BBB5B /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = DA584AAE3C77B8B207C6FD80 /* Assets.xcassets */; };
+		162016CF23A23B430DCD2B7C /* WidgetDataManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = FE19E9BD31B9D09080A72B72 /* WidgetDataManager.swift */; };
+		17832BD429F934A47C7C8E24 /* AppConfig.swift in Sources */ = {isa = PBXBuildFile; fileRef = BD3833CEF2B267FB78E1E239 /* AppConfig.swift */; };
+		17B42C4BE14130020929067E /* WidgetKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 809D28DE842A7A53A2E9B044 /* WidgetKit.framework */; };
+		1C493DDFA31B4BC531780288 /* AppConfig.swift in Sources */ = {isa = PBXBuildFile; fileRef = BD3833CEF2B267FB78E1E239 /* AppConfig.swift */; };
+		2C46F7690A88920FB3CEB73C /* SettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1B9D57022EEE21A524411F15 /* SettingsView.swift */; };
+		46418CA52C352E7A4CF51D23 /* GarageCalibrationManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3A62DC65E0CD04A720E77E59 /* GarageCalibrationManager.swift */; };
+		48875026DDB5AD7868FA8EBB /* ParkingCore in Frameworks */ = {isa = PBXBuildFile; productRef = EDDB18415474F0AE37286264 /* ParkingCore */; };
+		52703C9B863F2588A9AA9276 /* DashboardView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 138F29DAE37F36E5967E3926 /* DashboardView.swift */; };
+		539F116505D963764AA5AB7F /* HistoryView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9711D46E7FE32AA28E1AE495 /* HistoryView.swift */; };
+		57CC5D32296E7D6E2346F2C2 /* AppServices.swift in Sources */ = {isa = PBXBuildFile; fileRef = 86E599F858652BDBB2564715 /* AppServices.swift */; };
+		5DC18D2FBEED15ED85B3D298 /* ParkingWidgetExtension.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = 768DDFD137D6DC6920A7387B /* ParkingWidgetExtension.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+		686B646485FF4D2C94F1DCA3 /* GaragesView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A19EC16D171388C95EBD3E4C /* GaragesView.swift */; };
+		81F3E207912BF768C01B4556 /* ParkingShortcuts.swift in Sources */ = {isa = PBXBuildFile; fileRef = 292866B8300EA16EAA287C38 /* ParkingShortcuts.swift */; };
+		8457A0A490380DD082AB00F1 /* ParkingIntents.swift in Sources */ = {isa = PBXBuildFile; fileRef = C1702D3AEA35B1F4B7C90FA9 /* ParkingIntents.swift */; };
+		8F2AC53BD8E81D33D5539856 /* ParkingDetectionCoordinator.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1EEA443914B29D96645E64AB /* ParkingDetectionCoordinator.swift */; };
+		93468E9E507747F691B1B8FA /* Theme.swift in Sources */ = {isa = PBXBuildFile; fileRef = 043464556D3CED520F0FD3FD /* Theme.swift */; };
+		973EE4C892E62CDD9CEFA2AD /* GarageManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 95F63758734E4139D386030D /* GarageManager.swift */; };
+		995B423163DCB4923F4F80DE /* LocationManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2058B4A8D65D45265DB94E3F /* LocationManager.swift */; };
+		9CE23166403D93E534F0F062 /* SmartParkingApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4BB416220DDD1798D09E7928 /* SmartParkingApp.swift */; };
+		A060D040B7D738F8DB67F16F /* SwiftUI.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 99986A4D6CE2850A115FF9C6 /* SwiftUI.framework */; };
+		A2A42429D18759B61B903E6A /* ParkingCore in Frameworks */ = {isa = PBXBuildFile; productRef = AE262267271CD7A54F4BCC87 /* ParkingCore */; };
+		A5C0FA07F7737B46879A7A89 /* MotionSensorManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = D6442BAF0BB645D0C1AD409F /* MotionSensorManager.swift */; };
+		A7B8E07C87D8333054EE8F50 /* AppModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2C836E4F4FD1EAADCEE360FE /* AppModel.swift */; };
+		A80DD00F36E49A35CFEF8F6E /* ParkingSessionManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0081E9A6BF67A5CD6292CEAA /* ParkingSessionManager.swift */; };
+		B7814FBD746286290A2AF7CC /* OnboardingView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B0B643A70C86063711501832 /* OnboardingView.swift */; };
+		C38B64EAA9DD2D90FE262484 /* RootView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 856ABE5AA0D829E31ABB1A01 /* RootView.swift */; };
+		C947A61CCA05A21D2F8B9424 /* NotificationManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 419703921FBD26523DBC5BAC /* NotificationManager.swift */; };
+		D1E369ABFBF78D5099875A5B /* BarometerManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5DBA70177DADEF5EDF299EBD /* BarometerManager.swift */; };
+		EC410C5E30401E523C23D3DF /* Theme.swift in Sources */ = {isa = PBXBuildFile; fileRef = 043464556D3CED520F0FD3FD /* Theme.swift */; };
+		F1B42AFD04A4E3432CF1E2A7 /* CalibrationView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 96B64A023CEA5691E96E7536 /* CalibrationView.swift */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		BC0693633E2714DE9671923C /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 40FD470C737EB69B3A841C86 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = A74673DE12FCF7E656BD2109;
+			remoteInfo = ParkingWidgetExtension;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXCopyFilesBuildPhase section */
+		0A3C7B56F239DE9033820F46 /* Embed Foundation Extensions */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "";
+			dstSubfolderSpec = 13;
+			files = (
+				5DC18D2FBEED15ED85B3D298 /* ParkingWidgetExtension.appex in Embed Foundation Extensions */,
+			);
+			name = "Embed Foundation Extensions";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXCopyFilesBuildPhase section */
+
+/* Begin PBXFileReference section */
+		0081E9A6BF67A5CD6292CEAA /* ParkingSessionManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ParkingSessionManager.swift; sourceTree = "<group>"; };
+		043464556D3CED520F0FD3FD /* Theme.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Theme.swift; sourceTree = "<group>"; };
+		138F29DAE37F36E5967E3926 /* DashboardView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DashboardView.swift; sourceTree = "<group>"; };
+		1B9D57022EEE21A524411F15 /* SettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsView.swift; sourceTree = "<group>"; };
+		1EEA443914B29D96645E64AB /* ParkingDetectionCoordinator.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ParkingDetectionCoordinator.swift; sourceTree = "<group>"; };
+		2058B4A8D65D45265DB94E3F /* LocationManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LocationManager.swift; sourceTree = "<group>"; };
+		292866B8300EA16EAA287C38 /* ParkingShortcuts.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ParkingShortcuts.swift; sourceTree = "<group>"; };
+		2C836E4F4FD1EAADCEE360FE /* AppModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppModel.swift; sourceTree = "<group>"; };
+		3A62DC65E0CD04A720E77E59 /* GarageCalibrationManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GarageCalibrationManager.swift; sourceTree = "<group>"; };
+		3DF0FB70E7337A8B02836240 /* ParkingCore */ = {isa = PBXFileReference; lastKnownFileType = folder; name = ParkingCore; path = Packages/ParkingCore; sourceTree = SOURCE_ROOT; };
+		419703921FBD26523DBC5BAC /* NotificationManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NotificationManager.swift; sourceTree = "<group>"; };
+		4BB416220DDD1798D09E7928 /* SmartParkingApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SmartParkingApp.swift; sourceTree = "<group>"; };
+		5DBA70177DADEF5EDF299EBD /* BarometerManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BarometerManager.swift; sourceTree = "<group>"; };
+		611A4A43675686E0660C91E8 /* SmartParking.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = SmartParking.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		768DDFD137D6DC6920A7387B /* ParkingWidgetExtension.appex */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = "wrapper.app-extension"; path = ParkingWidgetExtension.appex; sourceTree = BUILT_PRODUCTS_DIR; };
+		809D28DE842A7A53A2E9B044 /* WidgetKit.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = WidgetKit.framework; path = System/Library/Frameworks/WidgetKit.framework; sourceTree = SDKROOT; };
+		856ABE5AA0D829E31ABB1A01 /* RootView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RootView.swift; sourceTree = "<group>"; };
+		86E599F858652BDBB2564715 /* AppServices.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppServices.swift; sourceTree = "<group>"; };
+		95F63758734E4139D386030D /* GarageManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GarageManager.swift; sourceTree = "<group>"; };
+		96B64A023CEA5691E96E7536 /* CalibrationView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CalibrationView.swift; sourceTree = "<group>"; };
+		9711D46E7FE32AA28E1AE495 /* HistoryView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HistoryView.swift; sourceTree = "<group>"; };
+		99986A4D6CE2850A115FF9C6 /* SwiftUI.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = SwiftUI.framework; path = System/Library/Frameworks/SwiftUI.framework; sourceTree = SDKROOT; };
+		A19EC16D171388C95EBD3E4C /* GaragesView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GaragesView.swift; sourceTree = "<group>"; };
+		B0B643A70C86063711501832 /* OnboardingView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OnboardingView.swift; sourceTree = "<group>"; };
+		B865B921314029064764537A /* Signing.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = Signing.xcconfig; sourceTree = "<group>"; };
+		BD3833CEF2B267FB78E1E239 /* AppConfig.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppConfig.swift; sourceTree = "<group>"; };
+		C1702D3AEA35B1F4B7C90FA9 /* ParkingIntents.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ParkingIntents.swift; sourceTree = "<group>"; };
+		D6442BAF0BB645D0C1AD409F /* MotionSensorManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MotionSensorManager.swift; sourceTree = "<group>"; };
+		DA584AAE3C77B8B207C6FD80 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		FAF5EEA9BDBE975E46CF6C9E /* ParkingWidget.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ParkingWidget.swift; sourceTree = "<group>"; };
+		FE19E9BD31B9D09080A72B72 /* WidgetDataManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WidgetDataManager.swift; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		03404268FB04293C8024EB0A /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				48875026DDB5AD7868FA8EBB /* ParkingCore in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		D0A624EC642606623669F900 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				A2A42429D18759B61B903E6A /* ParkingCore in Frameworks */,
+				17B42C4BE14130020929067E /* WidgetKit.framework in Frameworks */,
+				A060D040B7D738F8DB67F16F /* SwiftUI.framework in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		05359C85AB490B934451A8FC /* Sources */ = {
+			isa = PBXGroup;
+			children = (
+				FAF5EEA9BDBE975E46CF6C9E /* ParkingWidget.swift */,
+			);
+			path = Sources;
+			sourceTree = "<group>";
+		};
+		284B30DCE21DC49761F1A7B0 /* Resources */ = {
+			isa = PBXGroup;
+			children = (
+				DA584AAE3C77B8B207C6FD80 /* Assets.xcassets */,
+			);
+			path = Resources;
+			sourceTree = "<group>";
+		};
+		40FC7952E050F4111CEADB29 /* Views */ = {
+			isa = PBXGroup;
+			children = (
+				96B64A023CEA5691E96E7536 /* CalibrationView.swift */,
+				138F29DAE37F36E5967E3926 /* DashboardView.swift */,
+				A19EC16D171388C95EBD3E4C /* GaragesView.swift */,
+				9711D46E7FE32AA28E1AE495 /* HistoryView.swift */,
+				B0B643A70C86063711501832 /* OnboardingView.swift */,
+				856ABE5AA0D829E31ABB1A01 /* RootView.swift */,
+				1B9D57022EEE21A524411F15 /* SettingsView.swift */,
+			);
+			path = Views;
+			sourceTree = "<group>";
+		};
+		4DE33E29AB629B37D594133A /* Packages */ = {
+			isa = PBXGroup;
+			children = (
+				3DF0FB70E7337A8B02836240 /* ParkingCore */,
+			);
+			path = Packages;
+			sourceTree = "<group>";
+		};
+		6F38E80E50379B58C33FD250 /* Config */ = {
+			isa = PBXGroup;
+			children = (
+				B865B921314029064764537A /* Signing.xcconfig */,
+			);
+			path = Config;
+			sourceTree = "<group>";
+		};
+		751EC360C35636E3B028E581 /* Support */ = {
+			isa = PBXGroup;
+			children = (
+				2C836E4F4FD1EAADCEE360FE /* AppModel.swift */,
+				86E599F858652BDBB2564715 /* AppServices.swift */,
+				292866B8300EA16EAA287C38 /* ParkingShortcuts.swift */,
+			);
+			path = Support;
+			sourceTree = "<group>";
+		};
+		802ECF1E5E31E70A9CAC069A /* Widget */ = {
+			isa = PBXGroup;
+			children = (
+				05359C85AB490B934451A8FC /* Sources */,
+			);
+			path = Widget;
+			sourceTree = "<group>";
+		};
+		80DF2C54F432F70B2DC0E847 /* Frameworks */ = {
+			isa = PBXGroup;
+			children = (
+				99986A4D6CE2850A115FF9C6 /* SwiftUI.framework */,
+				809D28DE842A7A53A2E9B044 /* WidgetKit.framework */,
+			);
+			name = Frameworks;
+			sourceTree = "<group>";
+		};
+		9735B5FBE84BCE5032DC163A /* Shared */ = {
+			isa = PBXGroup;
+			children = (
+				BD3833CEF2B267FB78E1E239 /* AppConfig.swift */,
+				D50AAC3FC87A2A191E9A13B8 /* Intents */,
+				AFD658E41C0EBDA4F5941568 /* UI */,
+			);
+			path = Shared;
+			sourceTree = "<group>";
+		};
+		AFD658E41C0EBDA4F5941568 /* UI */ = {
+			isa = PBXGroup;
+			children = (
+				043464556D3CED520F0FD3FD /* Theme.swift */,
+			);
+			path = UI;
+			sourceTree = "<group>";
+		};
+		C8FD88332EF23162F614DFD4 /* App */ = {
+			isa = PBXGroup;
+			children = (
+				284B30DCE21DC49761F1A7B0 /* Resources */,
+				F0BB8B3AB337A6B867F07D93 /* Sources */,
+			);
+			path = App;
+			sourceTree = "<group>";
+		};
+		D50AAC3FC87A2A191E9A13B8 /* Intents */ = {
+			isa = PBXGroup;
+			children = (
+				C1702D3AEA35B1F4B7C90FA9 /* ParkingIntents.swift */,
+			);
+			path = Intents;
+			sourceTree = "<group>";
+		};
+		E9E9FFF14B9E24F701B137F3 = {
+			isa = PBXGroup;
+			children = (
+				C8FD88332EF23162F614DFD4 /* App */,
+				6F38E80E50379B58C33FD250 /* Config */,
+				4DE33E29AB629B37D594133A /* Packages */,
+				9735B5FBE84BCE5032DC163A /* Shared */,
+				802ECF1E5E31E70A9CAC069A /* Widget */,
+				80DF2C54F432F70B2DC0E847 /* Frameworks */,
+				EC56AD477F0622673053240E /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		EC56AD477F0622673053240E /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				768DDFD137D6DC6920A7387B /* ParkingWidgetExtension.appex */,
+				611A4A43675686E0660C91E8 /* SmartParking.app */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		EF7E7A6DD62AD72AA4C6581F /* Services */ = {
+			isa = PBXGroup;
+			children = (
+				5DBA70177DADEF5EDF299EBD /* BarometerManager.swift */,
+				3A62DC65E0CD04A720E77E59 /* GarageCalibrationManager.swift */,
+				95F63758734E4139D386030D /* GarageManager.swift */,
+				2058B4A8D65D45265DB94E3F /* LocationManager.swift */,
+				D6442BAF0BB645D0C1AD409F /* MotionSensorManager.swift */,
+				419703921FBD26523DBC5BAC /* NotificationManager.swift */,
+				1EEA443914B29D96645E64AB /* ParkingDetectionCoordinator.swift */,
+				0081E9A6BF67A5CD6292CEAA /* ParkingSessionManager.swift */,
+				FE19E9BD31B9D09080A72B72 /* WidgetDataManager.swift */,
+			);
+			path = Services;
+			sourceTree = "<group>";
+		};
+		F0BB8B3AB337A6B867F07D93 /* Sources */ = {
+			isa = PBXGroup;
+			children = (
+				4BB416220DDD1798D09E7928 /* SmartParkingApp.swift */,
+				EF7E7A6DD62AD72AA4C6581F /* Services */,
+				751EC360C35636E3B028E581 /* Support */,
+				40FC7952E050F4111CEADB29 /* Views */,
+			);
+			path = Sources;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		48D9989AE3559A98C33BF3D1 /* SmartParking */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = CDB8E5C0F5B51BF107BBD891 /* Build configuration list for PBXNativeTarget "SmartParking" */;
+			buildPhases = (
+				1936574D75A338FA80416E8C /* Sources */,
+				8F2642D9D24432A2CBE715F5 /* Resources */,
+				03404268FB04293C8024EB0A /* Frameworks */,
+				0A3C7B56F239DE9033820F46 /* Embed Foundation Extensions */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				3F04F1C5832E7C044367E335 /* PBXTargetDependency */,
+			);
+			name = SmartParking;
+			packageProductDependencies = (
+				EDDB18415474F0AE37286264 /* ParkingCore */,
+			);
+			productName = SmartParking;
+			productReference = 611A4A43675686E0660C91E8 /* SmartParking.app */;
+			productType = "com.apple.product-type.application";
+		};
+		A74673DE12FCF7E656BD2109 /* ParkingWidgetExtension */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 203F96A320099BFF8172B8E5 /* Build configuration list for PBXNativeTarget "ParkingWidgetExtension" */;
+			buildPhases = (
+				116AF349E846ED7E45D0881F /* Sources */,
+				D0A624EC642606623669F900 /* Frameworks */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = ParkingWidgetExtension;
+			packageProductDependencies = (
+				AE262267271CD7A54F4BCC87 /* ParkingCore */,
+			);
+			productName = ParkingWidgetExtension;
+			productReference = 768DDFD137D6DC6920A7387B /* ParkingWidgetExtension.appex */;
+			productType = "com.apple.product-type.app-extension";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		40FD470C737EB69B3A841C86 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = YES;
+				LastUpgradeCheck = 1430;
+				TargetAttributes = {
+					48D9989AE3559A98C33BF3D1 = {
+						DevelopmentTeam = "";
+						ProvisioningStyle = Automatic;
+					};
+					A74673DE12FCF7E656BD2109 = {
+						DevelopmentTeam = "";
+						ProvisioningStyle = Automatic;
+					};
+				};
+			};
+			buildConfigurationList = 068F429FC585BA5E95935F29 /* Build configuration list for PBXProject "SmartParking" */;
+			compatibilityVersion = "Xcode 14.0";
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				Base,
+				en,
+			);
+			mainGroup = E9E9FFF14B9E24F701B137F3;
+			minimizedProjectReferenceProxies = 1;
+			packageReferences = (
+				5257E9F58D8D6D8D7255A88D /* XCLocalSwiftPackageReference "Packages/ParkingCore" */,
+			);
+			preferredProjectObjectVersion = 77;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				A74673DE12FCF7E656BD2109 /* ParkingWidgetExtension */,
+				48D9989AE3559A98C33BF3D1 /* SmartParking */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		8F2642D9D24432A2CBE715F5 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				0A2BF564B71691F7584BBB5B /* Assets.xcassets in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		116AF349E846ED7E45D0881F /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				1C493DDFA31B4BC531780288 /* AppConfig.swift in Sources */,
+				04F170BF037913A137363B49 /* ParkingIntents.swift in Sources */,
+				0271B9816F9CD25F24C8CBDD /* ParkingWidget.swift in Sources */,
+				EC410C5E30401E523C23D3DF /* Theme.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		1936574D75A338FA80416E8C /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				17832BD429F934A47C7C8E24 /* AppConfig.swift in Sources */,
+				A7B8E07C87D8333054EE8F50 /* AppModel.swift in Sources */,
+				57CC5D32296E7D6E2346F2C2 /* AppServices.swift in Sources */,
+				D1E369ABFBF78D5099875A5B /* BarometerManager.swift in Sources */,
+				F1B42AFD04A4E3432CF1E2A7 /* CalibrationView.swift in Sources */,
+				52703C9B863F2588A9AA9276 /* DashboardView.swift in Sources */,
+				46418CA52C352E7A4CF51D23 /* GarageCalibrationManager.swift in Sources */,
+				973EE4C892E62CDD9CEFA2AD /* GarageManager.swift in Sources */,
+				686B646485FF4D2C94F1DCA3 /* GaragesView.swift in Sources */,
+				539F116505D963764AA5AB7F /* HistoryView.swift in Sources */,
+				995B423163DCB4923F4F80DE /* LocationManager.swift in Sources */,
+				A5C0FA07F7737B46879A7A89 /* MotionSensorManager.swift in Sources */,
+				C947A61CCA05A21D2F8B9424 /* NotificationManager.swift in Sources */,
+				B7814FBD746286290A2AF7CC /* OnboardingView.swift in Sources */,
+				8F2AC53BD8E81D33D5539856 /* ParkingDetectionCoordinator.swift in Sources */,
+				8457A0A490380DD082AB00F1 /* ParkingIntents.swift in Sources */,
+				A80DD00F36E49A35CFEF8F6E /* ParkingSessionManager.swift in Sources */,
+				81F3E207912BF768C01B4556 /* ParkingShortcuts.swift in Sources */,
+				C38B64EAA9DD2D90FE262484 /* RootView.swift in Sources */,
+				2C46F7690A88920FB3CEB73C /* SettingsView.swift in Sources */,
+				9CE23166403D93E534F0F062 /* SmartParkingApp.swift in Sources */,
+				93468E9E507747F691B1B8FA /* Theme.swift in Sources */,
+				162016CF23A23B430DCD2B7C /* WidgetDataManager.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		3F04F1C5832E7C044367E335 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = A74673DE12FCF7E656BD2109 /* ParkingWidgetExtension */;
+			targetProxy = BC0693633E2714DE9671923C /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin XCBuildConfiguration section */
+		049DB7254CAD8877B9EB0741 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_ENTITLEMENTS = Widget/ParkingWidget.entitlements;
+				ENABLE_PREVIEWS = YES;
+				INFOPLIST_FILE = Widget/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = "$(BUNDLE_ID_PREFIX).smartparking.widget";
+				PRODUCT_NAME = ParkingWidgetExtension;
+				SDKROOT = iphoneos;
+				SKIP_INSTALL = YES;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		2E86062A182F513248FB682D /* Release */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = B865B921314029064764537A /* Signing.xcconfig */;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				CURRENT_PROJECT_VERSION = 1;
+				DEAD_CODE_STRIPPING = YES;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				MARKETING_VERSION = 1.0.0;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Release;
+		};
+		500368AA88DBC93B031601C1 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = B865B921314029064764537A /* Signing.xcconfig */;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				CURRENT_PROJECT_VERSION = 1;
+				DEAD_CODE_STRIPPING = YES;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"$(inherited)",
+					"DEBUG=1",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				MARKETING_VERSION = 1.0.0;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Debug;
+		};
+		72E3AF8C87235C91662B89F9 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_ENTITLEMENTS = Widget/ParkingWidget.entitlements;
+				ENABLE_PREVIEWS = YES;
+				INFOPLIST_FILE = Widget/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = "$(BUNDLE_ID_PREFIX).smartparking.widget";
+				PRODUCT_NAME = ParkingWidgetExtension;
+				SDKROOT = iphoneos;
+				SKIP_INSTALL = YES;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+		8B6EC165DE495DA41A433734 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_ENTITLEMENTS = App/SmartParking.entitlements;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				ENABLE_PREVIEWS = YES;
+				INFOPLIST_FILE = App/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = "$(BUNDLE_ID_PREFIX).smartparking";
+				PRODUCT_NAME = SmartParking;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+		8C77229081DEAFEDC4517BCA /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_ENTITLEMENTS = App/SmartParking.entitlements;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				ENABLE_PREVIEWS = YES;
+				INFOPLIST_FILE = App/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = "$(BUNDLE_ID_PREFIX).smartparking";
+				PRODUCT_NAME = SmartParking;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		068F429FC585BA5E95935F29 /* Build configuration list for PBXProject "SmartParking" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				500368AA88DBC93B031601C1 /* Debug */,
+				2E86062A182F513248FB682D /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		203F96A320099BFF8172B8E5 /* Build configuration list for PBXNativeTarget "ParkingWidgetExtension" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				049DB7254CAD8877B9EB0741 /* Debug */,
+				72E3AF8C87235C91662B89F9 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		CDB8E5C0F5B51BF107BBD891 /* Build configuration list for PBXNativeTarget "SmartParking" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				8C77229081DEAFEDC4517BCA /* Debug */,
+				8B6EC165DE495DA41A433734 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+/* End XCConfigurationList section */
+
+/* Begin XCLocalSwiftPackageReference section */
+		5257E9F58D8D6D8D7255A88D /* XCLocalSwiftPackageReference "Packages/ParkingCore" */ = {
+			isa = XCLocalSwiftPackageReference;
+			relativePath = Packages/ParkingCore;
+		};
+/* End XCLocalSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		AE262267271CD7A54F4BCC87 /* ParkingCore */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = ParkingCore;
+		};
+		EDDB18415474F0AE37286264 /* ParkingCore */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = ParkingCore;
+		};
+/* End XCSwiftPackageProductDependency section */
+	};
+	rootObject = 40FD470C737EB69B3A841C86 /* Project object */;
+}
