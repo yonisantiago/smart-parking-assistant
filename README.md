@@ -13,6 +13,7 @@ No account, no backend, no tracking. Everything is stored on the iPhone.
 
 ## Contents
 
+- [Screenshots](#screenshots)
 - [Status](#status)
 - [Build, sign and install](#build-sign-and-install-on-your-iphone)
 - [First-time setup in the app](#first-time-setup-in-the-app)
@@ -22,6 +23,32 @@ No account, no backend, no tracking. Everything is stored on the iPhone.
 - [Testing](#testing)
 - [Known limitations](#known-limitations)
 - [Remaining work](#remaining-work)
+
+## Screenshots
+
+Captured automatically in the iPhone simulator by the [Screenshots workflow](.github/workflows/screenshots.yml), using the app's demo mode (sample data). The widget images show the real widget views at Home Screen sizes, rendered inside the app's widget gallery.
+
+| Parked | Floor uncertain | Detecting |
+| --- | --- | --- |
+| <img src="docs/screenshots/light-01-dashboard-parked.png" width="250"> | <img src="docs/screenshots/light-02-dashboard-uncertain.png" width="250"> | <img src="docs/screenshots/light-03-dashboard-detecting.png" width="250"> |
+
+| Widgets | Large and Lock Screen widgets | Widgets, dark mode |
+| --- | --- | --- |
+| <img src="docs/screenshots/light-10-widgets-1.png" width="250"> | <img src="docs/screenshots/light-11-widgets-2.png" width="250"> | <img src="docs/screenshots/dark-10-widgets-1.png" width="250"> |
+
+| History | Parking details | Garage setup |
+| --- | --- | --- |
+| <img src="docs/screenshots/light-04-history.png" width="250"> | <img src="docs/screenshots/light-05-session-detail.png" width="250"> | <img src="docs/screenshots/light-06-garage-editor.png" width="250"> |
+
+| Calibration | Settings | Onboarding |
+| --- | --- | --- |
+| <img src="docs/screenshots/light-07-calibration.png" width="250"> | <img src="docs/screenshots/light-08-settings.png" width="250"> | <img src="docs/screenshots/light-09-onboarding.png" width="250"> |
+
+| Dark mode: parked | Dark mode: history | Dark mode: large widget |
+| --- | --- | --- |
+| <img src="docs/screenshots/dark-01-dashboard-parked.png" width="250"> | <img src="docs/screenshots/dark-04-history.png" width="250"> | <img src="docs/screenshots/dark-11-widgets-2.png" width="250"> |
+
+All 22 screenshots (light and dark) are in [docs/screenshots](docs/screenshots).
 
 ## Status
 
