@@ -62,10 +62,13 @@ struct WidgetGalleryView: View {
             caption("Large · with recent history")
             tile(Self.large) { LargeParkingView(entry: entry(.parked)) }
             caption("Lock Screen")
-            HStack(spacing: 14) {
+            HStack(spacing: 18) {
                 accessory(width: 76) { CircularParkingView(entry: entry(.parked)) }
                 accessory(width: 172) { RectangularParkingView(entry: entry(.parked)) }
             }
+            .padding(.horizontal, 22)
+            .padding(.vertical, 14)
+            .background(Color.black.opacity(0.55), in: RoundedRectangle(cornerRadius: 22, style: .continuous))
             caption("Medium · after you leave")
             tile(Self.medium) { MediumParkingView(entry: entry(.parked, departed: true)) }
         }
@@ -91,6 +94,9 @@ struct WidgetGalleryView: View {
         content()
             .frame(width: width, height: 76)
             .foregroundStyle(.white)
+            .background {
+                if width < 100 { Circle().fill(.white.opacity(0.18)) }
+            }
             .environment(\.colorScheme, .dark)
     }
 }

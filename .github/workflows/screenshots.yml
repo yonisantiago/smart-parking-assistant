@@ -59,6 +59,9 @@ jobs:
             sleep 6
             xcrun simctl io "$UDID" screenshot "shots/$APPEARANCE-$1.png"
           }
+          # Warm-up launch: lets one-time system banners appear and go away.
+          xcrun simctl launch "$UDID" "$BUNDLE" -demoMode -demoScenario parked -demoScreen dashboard
+          sleep 25
           for APPEARANCE in light dark; do
             xcrun simctl ui "$UDID" appearance "$APPEARANCE"
             sleep 2
