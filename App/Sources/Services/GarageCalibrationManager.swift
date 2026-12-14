@@ -32,7 +32,21 @@ final class GarageCalibrationManager: ObservableObject {
         self.garages = garages
     }
 
-    var isBarometerAvailable: Bool { barometer.isAvailable }
+    var isBarometerAvailable: Bool { AppConfig.isDemoMode || barometer.isAvailable }
+
+    /// Design screenshots only: a calibration run in progress with a few
+    /// floors recorded (the simulator has no barometer).
+    func loadDemoRun(garage: Garage) {
+        guard let entrance = garage.entranceFloor,
+              var demo = try? CalibrationRun(garage: garage, anchorFloorID: entrance.id, relativeAltitude: 0) else { return }
+        for (floor, height) in zip(garage.sortedFloors.prefix(4), [0.0, 3.08, 6.41, 9.27]) {
+            demo.record(floorID: floor.id, relativeAltitude: height, pressure: 101.3 - height / 83)
+        }
+        self.garage = garage
+        run = demo
+        liveHeight = 9.31
+        phase = .ready
+    }
 
     func start(garage: Garage, anchorFloorID: UUID) async {
         guard barometer.isAvailable else {

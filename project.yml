@@ -28,6 +28,7 @@ targets:
       - path: App/Sources
       - path: App/Resources
       - path: Shared
+      - path: Widget/Sources/WidgetViews.swift
     dependencies:
       - package: ParkingCore
       - target: ParkingWidgetExtension

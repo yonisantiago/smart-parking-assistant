@@ -27,7 +27,7 @@ struct SettingsView: View {
                 }
 
                 Section {
-                    PermissionRow(title: "Location", detail: locationText, ok: location.hasAlwaysAuthorization) {
+                    PermissionRow(title: "Location", detail: demo ? "Always" : locationText, ok: demo || location.hasAlwaysAuthorization) {
                         switch location.authorizationStatus {
                         case .notDetermined: location.requestWhenInUse()
                         case .authorizedWhenInUse: location.requestAlways()
@@ -38,22 +38,22 @@ struct SettingsView: View {
                         Label("Precise Location is off. Turn it on for reliable garage detection.", systemImage: "exclamationmark.triangle")
                             .font(.footnote).foregroundStyle(Theme.warning)
                     }
-                    PermissionRow(title: "Motion & Fitness", detail: motionText, ok: motion.authorizationStatus == .authorized) {
+                    PermissionRow(title: "Motion & Fitness", detail: demo ? "Allowed" : motionText, ok: demo || motion.authorizationStatus == .authorized) {
                         if motion.authorizationStatus == .notDetermined {
                             Task { await motion.requestPermission() }
                         } else {
                             openSettings()
                         }
                     }
-                    PermissionRow(title: "Notifications", detail: notificationText, ok: notifications.authorizationStatus == .authorized) {
+                    PermissionRow(title: "Notifications", detail: demo ? "Allowed" : notificationText, ok: demo || notifications.authorizationStatus == .authorized) {
                         if notifications.authorizationStatus == .notDetermined {
                             Task { await notifications.requestAuthorization() }
                         } else {
                             openSettings()
                         }
                     }
-                    LabeledContent("Barometer", value: barometer.isAvailable ? "Available" : "Not available")
-                    LabeledContent("Widget data sharing", value: AppConfig.store.isUsingAppGroup ? "App Group OK" : "App Group missing")
+                    LabeledContent("Barometer", value: demo || barometer.isAvailable ? "Available" : "Not available")
+                    LabeledContent("Widget data sharing", value: demo || AppConfig.store.isUsingAppGroup ? "App Group OK" : "App Group missing")
                 } header: {
                     Text("Permissions")
                 } footer: {
@@ -69,6 +69,7 @@ struct SettingsView: View {
                 Section("Help") {
                     NavigationLink("Add the Home Screen widget") { WidgetHelpView() }
                     NavigationLink("How detection works & battery") { HowItWorksView() }
+                    NavigationLink("Preview widget designs") { WidgetGalleryView(page: 0) }
                 }
 
                 Section {
@@ -84,6 +85,8 @@ struct SettingsView: View {
             }
         }
     }
+
+    private var demo: Bool { AppConfig.isDemoMode }
 
     private func setting<T>(_ keyPath: WritableKeyPath<AppSettings, T>) -> Binding<T> {
         Binding(get: { model.settings[keyPath: keyPath] },

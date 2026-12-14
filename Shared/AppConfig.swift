@@ -9,7 +9,13 @@ enum AppConfig {
         (Bundle.main.object(forInfoDictionaryKey: "AppGroupIdentifier") as? String) ?? ""
     }()
 
-    static let store: ParkingStore = ParkingStore.shared(appGroupIdentifier: appGroupIdentifier)
+    /// Design-screenshot mode (launch argument `-demoMode`): sample data in a
+    /// throwaway store.
+    static let isDemoMode = ProcessInfo.processInfo.arguments.contains("-demoMode")
+
+    static let store: ParkingStore = isDemoMode
+        ? DemoData.makeStore()
+        : ParkingStore.shared(appGroupIdentifier: appGroupIdentifier)
 
     static let widgetKind = "ParkingFloorWidget"
 

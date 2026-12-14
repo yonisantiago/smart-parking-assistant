@@ -1,0 +1,92 @@
+name: Screenshots
+
+# Runs the app in the iPhone simulator in demo mode (sample data, see
+# Shared/DemoData.swift) and captures every main screen and the widget
+# designs in light and dark mode. Results are pushed to the
+# `screenshots-output` branch and uploaded as an artifact.
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+
+permissions:
+  contents: write
+
+jobs:
+  screenshots:
+    if: github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, '[screenshots]')
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Generate project
+        run: |
+          brew install xcodegen
+          xcodegen generate --spec project.yml
+
+      - name: Pick and boot an iPhone Pro Max simulator
+        run: |
+          UDID=$(xcrun simctl list devices available -j | python3 -c '
+          import json, sys
+          devices = [d for rt, ds in json.load(sys.stdin)["devices"].items() if "iOS" in rt for d in ds]
+          for wanted in ("iPhone 17 Pro Max", "iPhone 16 Pro Max", "Pro Max", "iPhone"):
+              match = [d for d in devices if wanted in d["name"]]
+              if match:
+                  print(match[-1]["udid"]); break
+          ')
+          echo "UDID=$UDID" >> "$GITHUB_ENV"
+          xcrun simctl list devices | grep "$UDID"
+          xcrun simctl boot "$UDID"
+          xcrun simctl bootstatus "$UDID" -b
+
+      - name: Build and install
+        run: |
+          set -o pipefail
+          xcodebuild build -project SmartParking.xcodeproj -scheme SmartParking \
+            -destination "id=$UDID" -configuration Debug -derivedDataPath build \
+            CODE_SIGN_STYLE=Manual CODE_SIGN_IDENTITY=- DEVELOPMENT_TEAM= | tail -3
+          xcrun simctl install "$UDID" build/Build/Products/Debug-iphonesimulator/SmartParking.app
+
+      - name: Capture screenshots
+        run: |
+          BUNDLE=com.example.smartparking
+          mkdir -p shots
+          xcrun simctl status_bar "$UDID" override --time "9:41" --batteryState charged --batteryLevel 100 \
+            --cellularMode active --cellularBars 4 --wifiBars 3 --dataNetwork wifi || true
+          shoot() { # name scenario screen
+            xcrun simctl terminate "$UDID" "$BUNDLE" 2>/dev/null || true
+            xcrun simctl launch "$UDID" "$BUNDLE" -demoMode -demoScenario "$2" -demoScreen "$3"
+            sleep 6
+            xcrun simctl io "$UDID" screenshot "shots/$APPEARANCE-$1.png"
+          }
+          for APPEARANCE in light dark; do
+            xcrun simctl ui "$UDID" appearance "$APPEARANCE"
+            sleep 2
+            shoot 01-dashboard-parked parked dashboard
+            shoot 02-dashboard-uncertain uncertain dashboard
+            shoot 03-dashboard-detecting detecting dashboard
+            shoot 04-history parked history
+            shoot 05-session-detail parked detail
+            shoot 06-garage-editor parked garage
+            shoot 07-calibration parked calibration
+            shoot 08-settings parked settings
+            shoot 09-onboarding parked onboarding
+            shoot 10-widgets-1 parked widgets1
+            shoot 11-widgets-2 parked widgets2
+          done
+          ls -la shots
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: screenshots
+          path: shots
+
+      - name: Push to screenshots-output branch
+        run: |
+          cd shots
+          git init -q -b screenshots-output
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add .
+          git commit -qm "Screenshots for ${GITHUB_SHA::7}"
+          git push -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" screenshots-output

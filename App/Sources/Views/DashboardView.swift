@@ -48,9 +48,9 @@ struct DashboardView: View {
             VStack(spacing: 12) {
                 HeroCard(caption: "DETECTING", floor: "…", garage: garageName, time: since, status: .detecting,
                          confidence: nil, message: "Detecting parking floor…")
-                if detection.isDetecting {
+                if detection.isDetecting || AppConfig.isDemoMode {
                     HStack {
-                        Label(Formatters.metres(detection.liveHeight), systemImage: "arrow.up.and.down")
+                        Label(Formatters.metres(AppConfig.isDemoMode ? 6.4 : detection.liveHeight), systemImage: "arrow.up.and.down")
                         Spacer()
                         Button("Not parking", role: .destructive) { detection.cancelFromUI() }
                     }
@@ -233,14 +233,20 @@ struct SensorStatusCard: View {
     var body: some View {
         VStack(alignment: .leading, spacing: 10) {
             Text("Sensors").font(.headline)
-            StatusRow(title: "Automatic detection",
-                      ok: model.settings.automaticDetectionEnabled && location.hasAlwaysAuthorization,
-                      detail: !model.settings.automaticDetectionEnabled ? "Off" :
-                        (location.hasAlwaysAuthorization ? "\(location.monitoredGarageCount) garage(s) watched" : "Needs “Always” location"))
-            StatusRow(title: "Barometer", ok: barometer.isAvailable,
-                      detail: barometer.isAvailable ? (barometer.isRunning ? "Recording" : "Idle") : "Not available")
-            StatusRow(title: "Motion & Fitness", ok: motion.authorizationStatus == .authorized,
-                      detail: motion.authorizationStatus == .authorized ? "Allowed" : "Not allowed")
+            if AppConfig.isDemoMode {
+                StatusRow(title: "Automatic detection", ok: true, detail: "1 garage watched")
+                StatusRow(title: "Barometer", ok: true, detail: "Idle")
+                StatusRow(title: "Motion & Fitness", ok: true, detail: "Allowed")
+            } else {
+                StatusRow(title: "Automatic detection",
+                          ok: model.settings.automaticDetectionEnabled && location.hasAlwaysAuthorization,
+                          detail: !model.settings.automaticDetectionEnabled ? "Off" :
+                            (location.hasAlwaysAuthorization ? "\(location.monitoredGarageCount) garage(s) watched" : "Needs “Always” location"))
+                StatusRow(title: "Barometer", ok: barometer.isAvailable,
+                          detail: barometer.isAvailable ? (barometer.isRunning ? "Recording" : "Idle") : "Not available")
+                StatusRow(title: "Motion & Fitness", ok: motion.authorizationStatus == .authorized,
+                          detail: motion.authorizationStatus == .authorized ? "Allowed" : "Not allowed")
+            }
             if let event = detection.lastEvent {
                 Text(event).font(.caption2).foregroundStyle(.tertiary)
             }
