@@ -89,6 +89,100 @@ public enum AltitudeTrace {
         return ParkedHeight(height: h, noiseSigma: noise, pressure: pressure, sampleCount: heights.count)
     }
 
+    /// A stretch where the barometric height stayed flat: the car at rest.
+    public struct Plateau: Hashable, Sendable {
+        public var start: Date
+        public var end: Date
+        /// Median relativeAltitude over the plateau (altimeter frame).
+        public var altitude: Double
+        public var noiseSigma: Double
+        public var pressure: Double?
+        public var sampleCount: Int
+    }
+
+    public static let plateauMinDuration: TimeInterval = 6
+    public static let plateauTolerance = 0.35
+    public static let plateauSearchWindow: TimeInterval = 300
+    /// Faster than any car on a ramp: an elevator (whatever the activity label).
+    public static let elevatorCutSpeed = 0.9
+
+    /// Rolling median, to remove door-slam and HVAC pressure spikes.
+    static func medianSmoothed(_ values: [Double], radius: Int = 2) -> [Double] {
+        values.indices.map { i in
+            let lo = max(0, i - radius), hi = min(values.count - 1, i + radius)
+            return median(Array(values[lo...hi]))!
+        }
+    }
+
+    /// Finds the height at which the car came to rest: the last flat stretch
+    /// before you started walking. Ramps (sloped) and walking (excluded) never
+    /// qualify, so neither a late "parked" signal nor a walk down a sloped deck
+    /// to the elevator shifts the result.
+    public static func parkedPlateau(
+        readings: [SensorReading],
+        conclusion: ParkDetector.Conclusion,
+        notBefore: Date? = nil
+    ) -> Plateau? {
+        let points = readings
+            .filter { $0.relativeAltitude != nil }
+            .sorted { $0.timestamp < $1.timestamp }
+        guard let lastTime = points.last?.timestamp else { return nil }
+
+        var end: Date
+        if let walk = conclusion.walkStartedAt {
+            // The activity label lags real walking by 5-15 s; the step counter
+            // by about a second.
+            end = walk.addingTimeInterval(conclusion.walkTimeIsPrecise ? -1 : -10)
+            end = max(end, conclusion.stoppedAt.addingTimeInterval(-60))
+        } else {
+            end = lastTime
+        }
+        // A short walk straight into an elevator (or the activity label
+        // lagging past the ride) would otherwise let the lobby level look like
+        // the resting car. Anything faster than a car on a ramp after the car
+        // stopped marks the cut-off.
+        let afterStop = points.filter {
+            $0.timestamp >= conclusion.stoppedAt.addingTimeInterval(-30) && $0.timestamp <= end
+        }
+        if let ride = segments(afterStop).first(where: {
+            $0.kind != .level && abs($0.verticalSpeed) >= elevatorCutSpeed && abs($0.heightChange) >= 2
+        }) {
+            end = min(end, ride.start.addingTimeInterval(-1))
+        }
+        var start = end.addingTimeInterval(-plateauSearchWindow)
+        if let notBefore, notBefore > start { start = notBefore }
+
+        let window = points.filter { $0.timestamp >= start && $0.timestamp <= end && !$0.isOnFoot }
+        guard window.count >= 4 else { return nil }
+        let smooth = medianSmoothed(window.map { $0.relativeAltitude! })
+        let times = window.map(\.timestamp)
+
+        var i = window.count - 1
+        while i >= 3 {
+            // Smallest window ending at i that spans the minimum duration.
+            var j = i
+            while j > 0 && times[i].timeIntervalSince(times[j]) < plateauMinDuration { j -= 1 }
+            if times[i].timeIntervalSince(times[j]) >= plateauMinDuration && i - j + 1 >= 4 {
+                let slice = smooth[j...i]
+                if slice.max()! - slice.min()! <= plateauTolerance {
+                    // Extend backwards while the height stays on the plateau.
+                    let core = median(Array(slice))!
+                    while j > 0 && abs(smooth[j - 1] - core) <= plateauTolerance
+                        && times[i].timeIntervalSince(times[j - 1]) <= 90 {
+                        j -= 1
+                    }
+                    let raw = window[j...i].compactMap(\.relativeAltitude)
+                    let altitude = median(raw)!
+                    let noise = max(0.2, robustSigma(raw) ?? 0.2)
+                    return Plateau(start: times[j], end: times[i], altitude: altitude, noiseSigma: noise,
+                                   pressure: median(window[j...i].compactMap(\.pressure)), sampleCount: raw.count)
+                }
+            }
+            i -= 1
+        }
+        return nil
+    }
+
     /// Splits the trace into level / climbing / descending segments.
     public static func segments(_ readings: [SensorReading]) -> [VerticalSegment] {
         let points = readings.filter { $0.relativeAltitude != nil }.sorted { $0.timestamp < $1.timestamp }

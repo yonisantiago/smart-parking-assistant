@@ -92,6 +92,41 @@ enum DemoData {
         let store = ParkingStore(directory: dir)
         let db = database(scenario)
         store.update { $0 = db }
+        if let today = db.sessions.first(where: { $0.timestamp == parkedTime }), let height = today.estimatedAltitude {
+            store.traces.save(trace(for: today, height: height))
+        }
         return store
+    }
+
+    /// A plausible recording: approach, ramps, a short manoeuvre, rest, walk,
+    /// elevator down.
+    static func trace(for session: ParkingSession, height target: Double) -> DetectionTrace {
+        var readings: [SensorReading] = []
+        var t = session.timestamp.addingTimeInterval(-150)
+        var h = 0.6
+        var wobble = 0.0
+        func emit(_ motion: MotionState, stepping: Bool? = nil) {
+            wobble = (wobble * 13 + 7).truncatingRemainder(dividingBy: 10)
+            readings.append(SensorReading(timestamp: t, pressure: 101.2 - h / 83, relativeAltitude: h + (wobble - 5) / 60,
+                                          motionState: motion, stepping: stepping))
+            t = t.addingTimeInterval(1)
+        }
+        for _ in 0..<15 { h = max(0, h - 0.04); emit(.automotive) }
+        while h < target - 0.05 {
+            h = min(target, h + 0.28)
+            emit(.automotive)
+            if Int(h * 10) % 31 == 0 { for _ in 0..<12 { emit(.automotive) } }
+        }
+        for _ in 0..<10 { h -= 0.02; emit(.automotive) }
+        let restStart = t
+        for _ in 0..<18 { emit(.stationary) }
+        let restEnd = t.addingTimeInterval(-1)
+        let walk = t
+        for _ in 0..<25 { h -= 0.03; emit(.walking, stepping: true) }
+        while h > 0.05 { h = max(0, h - 1.5); emit(.stationary) }
+        for _ in 0..<15 { emit(.walking, stepping: true) }
+        return DetectionTrace(sessionID: session.id, garageID: session.garageID, baselineRelativeAltitude: 0,
+                              readings: readings, stoppedAt: restStart, walkStartedAt: walk,
+                              plateauStart: restStart, plateauEnd: restEnd, parkedHeight: target)
     }
 }

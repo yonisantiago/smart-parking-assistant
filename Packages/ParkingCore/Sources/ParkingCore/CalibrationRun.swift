@@ -49,9 +49,12 @@ public struct CalibrationRun: Hashable, Sendable {
 
     /// Records the current floor. `relativeAltitude` must be an average over a
     /// few seconds of standing still, in the same altimeter session as the anchor.
+    /// - Parameter addSpot: keep earlier recordings of this floor from this run
+    ///   (another spot on a sloped deck) instead of replacing them.
     @discardableResult
     public mutating func record(floorID: UUID, relativeAltitude: Double, pressure: Double?,
-                                absoluteAltitude: Double? = nil, at date: Date = Date()) -> CalibrationSample {
+                                absoluteAltitude: Double? = nil, at date: Date = Date(),
+                                addSpot: Bool = false) -> CalibrationSample {
         let sample = CalibrationSample(
             timestamp: date,
             relativeHeight: anchorHeight + (relativeAltitude - anchorRelativeAltitude),
@@ -60,14 +63,20 @@ public struct CalibrationRun: Hashable, Sendable {
             source: .calibration,
             weight: 1
         )
-        // Re-recording a floor in the same run replaces the earlier sample.
-        recorded.removeAll { $0.floorID == floorID }
+        // Re-recording a floor in the same run replaces the earlier samples,
+        // unless this is an additional spot.
+        if !addSpot { recorded.removeAll { $0.floorID == floorID } }
         recorded.append(Recorded(floorID: floorID, sample: sample))
         return sample
     }
 
     public func height(for floorID: UUID) -> Double? {
-        recorded.first { $0.floorID == floorID }?.sample.relativeHeight
+        recorded.last { $0.floorID == floorID }?.sample.relativeHeight
+    }
+
+    /// Heights of every spot recorded on a floor in this run.
+    public func spots(for floorID: UUID) -> [Double] {
+        recorded.filter { $0.floorID == floorID }.map(\.sample.relativeHeight)
     }
 
     /// Writes the run into the garage. The anchor floor also gets a sample when

@@ -55,6 +55,7 @@ final class ParkingSessionManager {
                 FloorReferenceModel.refreshDerivedValues(&db.garages[g])
             }
         }
+        store.traces.remove(sessionID: sessionID)
         notifications.clear(sessionID: sessionID)
         didChange()
     }

@@ -137,6 +137,8 @@ struct SessionDetailView: View {
                 }
             }
 
+            TraceSection(session: session, garage: model.garage(for: session))
+
             if let lat = session.latitude, let lon = session.longitude {
                 Section("Location") {
                     let coordinate = CLLocationCoordinate2D(latitude: lat, longitude: lon)

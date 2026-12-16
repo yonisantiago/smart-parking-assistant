@@ -41,6 +41,7 @@
 		C38B64EAA9DD2D90FE262484 /* RootView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 856ABE5AA0D829E31ABB1A01 /* RootView.swift */; };
 		C947A61CCA05A21D2F8B9424 /* NotificationManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 419703921FBD26523DBC5BAC /* NotificationManager.swift */; };
 		D1E369ABFBF78D5099875A5B /* BarometerManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5DBA70177DADEF5EDF299EBD /* BarometerManager.swift */; };
+		D274309F6909A63403D9B893 /* TraceChartView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 86AE49264BCF5C4972B1124C /* TraceChartView.swift */; };
 		E3237DC826DC7EFFB3CB142C /* DemoData.swift in Sources */ = {isa = PBXBuildFile; fileRef = 195F0A7FC47E87DF153BFAD9 /* DemoData.swift */; };
 		EA164F68CC498938D5574F85 /* DemoData.swift in Sources */ = {isa = PBXBuildFile; fileRef = 195F0A7FC47E87DF153BFAD9 /* DemoData.swift */; };
 		EC410C5E30401E523C23D3DF /* Theme.swift in Sources */ = {isa = PBXBuildFile; fileRef = 043464556D3CED520F0FD3FD /* Theme.swift */; };
@@ -91,6 +92,7 @@
 		809D28DE842A7A53A2E9B044 /* WidgetKit.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = WidgetKit.framework; path = System/Library/Frameworks/WidgetKit.framework; sourceTree = SDKROOT; };
 		8485101C6E7C24B0AF6DAD50 /* WidgetGalleryView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WidgetGalleryView.swift; sourceTree = "<group>"; };
 		856ABE5AA0D829E31ABB1A01 /* RootView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RootView.swift; sourceTree = "<group>"; };
+		86AE49264BCF5C4972B1124C /* TraceChartView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TraceChartView.swift; sourceTree = "<group>"; };
 		86E599F858652BDBB2564715 /* AppServices.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppServices.swift; sourceTree = "<group>"; };
 		95F63758734E4139D386030D /* GarageManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GarageManager.swift; sourceTree = "<group>"; };
 		96B64A023CEA5691E96E7536 /* CalibrationView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CalibrationView.swift; sourceTree = "<group>"; };
@@ -157,6 +159,7 @@
 				B0B643A70C86063711501832 /* OnboardingView.swift */,
 				856ABE5AA0D829E31ABB1A01 /* RootView.swift */,
 				1B9D57022EEE21A524411F15 /* SettingsView.swift */,
+				86AE49264BCF5C4972B1124C /* TraceChartView.swift */,
 				8485101C6E7C24B0AF6DAD50 /* WidgetGalleryView.swift */,
 			);
 			path = Views;
@@ -428,6 +431,7 @@
 				2C46F7690A88920FB3CEB73C /* SettingsView.swift in Sources */,
 				9CE23166403D93E534F0F062 /* SmartParkingApp.swift in Sources */,
 				93468E9E507747F691B1B8FA /* Theme.swift in Sources */,
+				D274309F6909A63403D9B893 /* TraceChartView.swift in Sources */,
 				162016CF23A23B430DCD2B7C /* WidgetDataManager.swift in Sources */,
 				A645FC9718A5D06168974EF2 /* WidgetGalleryView.swift in Sources */,
 				34F3B4FC63E09E1988FF9A07 /* WidgetViews.swift in Sources */,

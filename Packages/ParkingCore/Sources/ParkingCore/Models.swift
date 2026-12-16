@@ -37,6 +37,13 @@ public struct SensorReading: Codable, Hashable, Sendable {
     /// CLLocation.speed in m/s, nil when invalid.
     public var speed: Double?
     public var motionState: MotionState
+    /// Step counter state (CMPedometer events): true while steps are being
+    /// detected. Reacts within ~1-2 s, much faster than the activity label.
+    /// nil when unknown.
+    public var stepping: Bool?
+
+    /// On foot by either the activity label or the step counter.
+    public var isOnFoot: Bool { stepping == true || motionState.isOnFoot }
 
     public init(
         timestamp: Date,
@@ -49,7 +56,8 @@ public struct SensorReading: Codable, Hashable, Sendable {
         latitude: Double? = nil,
         longitude: Double? = nil,
         speed: Double? = nil,
-        motionState: MotionState = .unknown
+        motionState: MotionState = .unknown,
+        stepping: Bool? = nil
     ) {
         self.timestamp = timestamp
         self.pressure = pressure
@@ -62,6 +70,7 @@ public struct SensorReading: Codable, Hashable, Sendable {
         self.longitude = longitude
         self.speed = speed
         self.motionState = motionState
+        self.stepping = stepping
     }
 }
 

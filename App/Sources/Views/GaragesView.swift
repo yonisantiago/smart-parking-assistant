@@ -232,7 +232,11 @@ struct FloorRowEditor: View {
             }
             Spacer()
             if let ref = floor.referenceAltitude, floor.isCalibrated {
-                Label(String(format: "%+.1f m", ref), systemImage: "barometer")
+                let heights = floor.calibrationSamples.map(\.relativeHeight)
+                let spread = (heights.max() ?? ref) - (heights.min() ?? ref)
+                Label(spread >= FloorReferenceModel.bandThreshold
+                      ? String(format: "%+.1f…%+.1f m", heights.min()!, heights.max()!)
+                      : String(format: "%+.1f m", ref), systemImage: "barometer")
                     .font(.subheadline).foregroundStyle(Theme.success)
             } else {
                 TextField("Height", value: Binding(

@@ -40,15 +40,15 @@ Captured automatically in the iPhone simulator by the [Screenshots workflow](.gi
 | --- | --- | --- |
 | <img src="docs/screenshots/light-04-history.png" width="250"> | <img src="docs/screenshots/light-05-session-detail.png" width="250"> | <img src="docs/screenshots/light-06-garage-editor.png" width="250"> |
 
-| Calibration | Settings | Onboarding |
+| Calibration (two spots on a sloped deck) | Height recording of a parking session | Settings |
 | --- | --- | --- |
-| <img src="docs/screenshots/light-07-calibration.png" width="250"> | <img src="docs/screenshots/light-08-settings.png" width="250"> | <img src="docs/screenshots/light-09-onboarding.png" width="250"> |
+| <img src="docs/screenshots/light-07-calibration.png" width="250"> | <img src="docs/screenshots/light-12-height-recording.png" width="250"> | <img src="docs/screenshots/light-08-settings.png" width="250"> |
 
 | Dark mode: parked | Dark mode: history | Dark mode: large widget |
 | --- | --- | --- |
 | <img src="docs/screenshots/dark-01-dashboard-parked.png" width="250"> | <img src="docs/screenshots/dark-04-history.png" width="250"> | <img src="docs/screenshots/dark-11-widgets-2.png" width="250"> |
 
-All 22 screenshots (light and dark) are in [docs/screenshots](docs/screenshots).
+All screenshots (light and dark) are in [docs/screenshots](docs/screenshots).
 
 ## Status
 
@@ -100,7 +100,7 @@ You need a Mac with Xcode 16 or newer, and an iPhone on iOS 17 or newer (an iPho
 
 1. **Permissions.** The onboarding asks for Location, Motion & Fitness and Notifications. For automation, Location must be **Always** with **Precise Location** on. iOS first offers "Allow While Using", then asks about "Always" later (the app asks when you save a garage). You can also set it in *Settings > Smart Parking > Location*.
 2. **Add your garage** (Garages tab, +) **while standing at the car entrance**, and tap *Use current location*. Set the number of floors, how many are below the entrance, and the naming (P1/P2, B1/G/L1, L1/L2, numbers or custom). Rename floors freely.
-3. **Calibrate** (garage screen, *Calibrate floors*). Start on the entrance floor, then go to each floor (walking, stairs, elevator or driving), hold still and tap *Record*. A few seconds per floor; do it in one go so weather doesn't shift the readings. Floors can be calibrated in any order and on different days (start a later run from any calibrated floor).
+3. **Calibrate** (garage screen, *Calibrate floors*). Start on the entrance floor, then go to each floor (walking, stairs, elevator or driving), hold still and tap *Record*. **If a deck slopes, tap + and record its other end too** (near the ramp up and near the ramp down). A few seconds per floor; do it in one go so weather doesn't shift the readings. Floors can be calibrated in any order and on different days (start a later run from any calibrated floor).
 4. **Add the widget**: long-press the Home Screen, *Edit > Add Widget*, search "Smart Parking", choose **Medium**.
 5. **Don't force-quit the app** from the App Switcher. iOS does not wake apps the user swiped away until they are opened again, so detection would silently stop. Leaving it in the background costs no battery.
 
@@ -119,11 +119,13 @@ After that, nothing needs to be opened. When the floor is uncertain you get a no
    record trace: pressure, relative altitude, GPS, motion state  ──► checkpoint every 15 s
                          │
    ParkDetector: driving → stopped → walking ≥ 20 s (or still ≥ 3 min)
+     (step counter for the first steps; height changes count as driving even
+      when iOS labels a slow ramp crawl as "stationary")
                          │
-   parked height = median altitude in the 20 s before the car stopped − baseline
-                         │                       (walking, stairs and elevator rides after
-                         ▼                        the stop are excluded)
-   FloorDetectionEngine: Gaussian likelihood per floor × weak history prior
+   parked height = last flat stretch (car at rest) before your first steps − baseline
+                         │   (ramps are sloped and never qualify; walking, stairs and
+                         ▼    any elevator-speed movement after the stop are cut off)
+   FloorDetectionEngine: likelihood per floor height range × weak history prior
                          │
         confidence ≥ 80% ──► "Parked on P3" (auto-detected)
         otherwise       ──► "Floor uncertain — tap to confirm" + notification buttons
@@ -134,8 +136,9 @@ After that, nothing needs to be opened. When the floor is uncertain you get a no
 Key design decisions:
 
 - **The barometer measures height differences, never absolute height.** Absolute pressure changes with the weather by the equivalent of hundreds of metres, so it can't be compared across days. Each detection zeroes itself at the garage entrance, and floor references are stored as heights relative to the entrance floor. Over the few minutes of a detection, weather drift is small (modelled as 0.06 m/min of extra uncertainty).
-- **The floor is measured when the car stops, not when you're last seen.** You often take an elevator or stairs after parking; the detector uses the readings from before you started walking.
-- **Floors are not assumed evenly spaced.** Each floor has its own reference height and uncertainty: calibrated (measured), learned (from confirmed sessions), configured (typed in), or a spacing estimate as the last resort.
+- **The floor is measured where the car came to rest, not when iOS says you stopped.** iOS's driving/walking labels lag and often miss slow ramp driving, so the app looks back from your first steps (step counter) for the last stretch where the height stayed flat. Ramps never qualify because they slope, and stairs, walking and elevator rides come after the cut-off. Phone placement (mount, charger, seat, pocket) doesn't matter.
+- **Floors are height ranges, not points.** Many garages have decks that slope toward the next ramp, so one floor can span 1–2 m. Calibrate both ends of a sloped deck and every spot on it counts as that floor; only the gap between decks (on a ramp) is ambiguous, and then you're asked.
+- **Floors are not assumed evenly spaced.** Each floor has its own reference range and uncertainty: calibrated (measured), learned (from confirmed sessions), configured (typed in), or a spacing estimate as the last resort.
 - **Uncertainty is shown, never hidden.** Split levels or overlapping floors, a late baseline, a reading far from any floor, or a history-only guess all reduce confidence below the auto-accept threshold, so the session is "uncertain" and you're asked. An uncertain floor is never shown as confirmed.
 - **It learns.** Each floor you confirm (in the app, widget or notification) adds a measurement for that floor, unless it's an obvious outlier.
 - **GPS altitude is supplementary.** It's used only when its vertical accuracy is good (≤ 12 m), which is rare indoors, so in practice the barometer decides.
@@ -187,7 +190,7 @@ SmartParking (app target)              ParkingWidgetExtension
 
 ## Testing
 
-- **Unit tests** (run anywhere with Swift 5.9+): `cd Packages/ParkingCore && swift test`. 20 tests cover simulated drives to every floor of an unevenly spaced garage, elevator rides after parking, weather drift, a missing GPS baseline, split levels, outliers, history-only guesses, short stops at the barrier, walking without driving, the shared store, the widget display states, deep links, duplicate prevention, drive-throughs, calibration runs and floor naming.
+- **Unit tests** (run anywhere with Swift 5.9+): `cd Packages/ParkingCore && swift test`. 30 tests. The field scenarios reproduce real-world reports: ramps that iOS labels as "stationary", a walking label that lags 12 s, the phone on a stand picked up 45 s after parking, a short walk straight into an elevator, stairs right after parking, parking at either end of a sloped deck, and the ambiguous gap between decks. The previous algorithm failed 5 of these 9 scenarios; the current one passes all. The other tests cover simulated drives to every floor of an unevenly spaced garage, elevator rides after parking, weather drift, a missing GPS baseline, split levels, outliers, history-only guesses, short stops at the barrier, walking without driving, the shared store, the widget display states, deep links, duplicate prevention, drive-throughs, calibration runs and floor naming.
 - **CI**: every push runs the unit tests on Linux and builds the app and widget for the iOS Simulator on macOS.
 - **Field testing**: [docs/FIELD_TESTING.md](docs/FIELD_TESTING.md) lists the real-garage scenarios from the spec (ramps up and down, elevators, losing GPS, suspended or terminated app, restarts, stale widget) with what should happen in each.
 
@@ -203,7 +206,6 @@ SmartParking (app target)              ParkingWidgetExtension
 
 ## Remaining work
 
-- Field-test in your garage and tune thresholds (walking confirmation 20 s, stationary 3 min, auto-accept 80%) from real traces.
-- A debug export of the last detection trace (CSV) to make tuning easier.
+- Field-test in your garage and tune thresholds (walking confirmation 20 s, stationary 3 min, auto-accept 80%) from real recordings: each session's detail screen shows its height chart and exports it as CSV.
 - A Live Activity for "Detecting parking floor…" on the Lock Screen (optional).
 - App Store items if you ever publish it: privacy manifest, App Store screenshots, a proper icon.

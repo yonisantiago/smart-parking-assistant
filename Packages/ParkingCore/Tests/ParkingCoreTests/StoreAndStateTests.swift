@@ -150,3 +150,27 @@ final class StoreAndStateTests: XCTestCase {
         XCTAssertEqual(FloorNamingScheme.basement.makeFloors(count: 3, belowEntrance: 3).map(\.floorIndex), [-2, -1, 0])
     }
 }
+
+final class TraceStoreTests: XCTestCase {
+    func testTraceRoundTripCapAndCSV() throws {
+        let dir = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString)
+        defer { try? FileManager.default.removeItem(at: dir) }
+        let store = ParkingStore(directory: dir)
+        let sim = Fixtures.simulateArrival(targetHeight: 6.1)
+        let ids = (0..<12).map { _ in UUID() }
+        for (i, id) in ids.enumerated() {
+            store.traces.save(DetectionTrace(sessionID: id, garageID: UUID(), createdAt: Date(timeIntervalSince1970: Double(i)),
+                                             baselineRelativeAltitude: 4.2, readings: sim.readings, stoppedAt: sim.stoppedAt,
+                                             walkStartedAt: nil, plateauStart: sim.stoppedAt, plateauEnd: nil, parkedHeight: 6.1))
+        }
+        XCTAssertEqual(store.traces.load().count, TraceStore.keep)
+        XCTAssertNil(store.traces.trace(for: ids[0]), "oldest traces are dropped")
+        let latest = try XCTUnwrap(store.traces.trace(for: ids[11]))
+        XCTAssertFalse(latest.heightSeries.isEmpty)
+        let csv = latest.csv()
+        XCTAssertTrue(csv.hasPrefix("time,seconds,height_m"))
+        XCTAssertTrue(csv.contains("rest_start"))
+        store.traces.remove(sessionID: ids[11])
+        XCTAssertNil(store.traces.trace(for: ids[11]))
+    }
+}

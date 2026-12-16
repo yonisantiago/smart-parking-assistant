@@ -21,7 +21,7 @@ struct CalibrationView: View {
                     Text("""
                     1. Go to a starting floor: the entrance floor, or a floor you already calibrated.
                     2. Tap Start and hold the phone still for a few seconds.
-                    3. Walk, take the stairs or drive to each other floor. Hold still and tap Record.
+                    3. Walk, take the stairs or drive to each other floor. Hold still and tap Record. On sloped decks, record both ends of the floor.
                     4. Tap Save when done. You can calibrate the remaining floors another day.
 
                     Do it in one go (within about 15 minutes) so weather changes don't affect the result. The elevator is fine.
@@ -51,18 +51,25 @@ struct CalibrationView: View {
                     }
                     .frame(maxWidth: .infinity)
                 }
-                Section("Record each floor where you are standing") {
+                Section {
                     ForEach(garage.sortedFloors.reversed()) { floor in
                         HStack {
                             Text(floor.displayName).font(.headline)
                             Spacer()
                             if case .sampling(let id) = calibration.phase, id == floor.id {
                                 ProgressView(value: calibration.progress).frame(width: 80)
-                            } else if let h = calibration.run?.height(for: floor.id) {
-                                Text(String(format: "%+.2f m", h)).foregroundStyle(Theme.success).monospacedDigit()
-                                Button("Redo") { Task { await calibration.record(floorID: floor.id) } }
-                                    .buttonStyle(.borderless)
-                                    .disabled(calibration.phase != .ready)
+                            } else if let spots = calibration.run?.spots(for: floor.id), !spots.isEmpty {
+                                Text(spotText(spots)).foregroundStyle(Theme.success).monospacedDigit()
+                                Menu {
+                                    Button("Add another spot on \(floor.displayName)") {
+                                        Task { await calibration.record(floorID: floor.id, addSpot: true) }
+                                    }
+                                    Button("Redo \(floor.displayName)") { Task { await calibration.record(floorID: floor.id) } }
+                                } label: {
+                                    Image(systemName: "plus.circle")
+                                }
+                                .disabled(calibration.phase != .ready)
+                                .accessibilityLabel("More for \(floor.displayName)")
                             } else {
                                 Button("Record") { Task { await calibration.record(floorID: floor.id) } }
                                     .buttonStyle(.bordered)
@@ -70,6 +77,10 @@ struct CalibrationView: View {
                             }
                         }
                     }
+                } header: {
+                    Text("Record each floor where you are standing")
+                } footer: {
+                    Text("If a deck slopes toward the next ramp, tap + to add a second spot at its other end. The app then treats the whole range as that floor.")
                 }
             }
             if let error = calibration.errorMessage {
@@ -98,5 +109,10 @@ struct CalibrationView: View {
             if anchorID == nil { anchorID = anchors.first?.id }
         }
         .interactiveDismissDisabled(calibration.run != nil)
+    }
+
+    private func spotText(_ spots: [Double]) -> String {
+        if spots.count == 1 { return String(format: "%+.2f m", spots[0]) }
+        return String(format: "%+.1f…%+.1f m", spots.min()!, spots.max()!)
     }
 }

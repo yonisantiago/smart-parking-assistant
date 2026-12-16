@@ -12,8 +12,13 @@ final class MotionSensorManager: ObservableObject {
     @Published private(set) var authorizationStatus: CMAuthorizationStatus = CMMotionActivityManager.authorizationStatus()
 
     var onStateChange: ((MotionState, Date) -> Void)?
+    /// Step counter started (true) or paused (false). Much lower latency than
+    /// the activity label, so it marks the moment you start walking.
+    var onSteppingChange: ((Bool, Date) -> Void)?
+    @Published private(set) var isStepping: Bool?
 
     private let activityManager = CMMotionActivityManager()
+    private let pedometer = CMPedometer()
     private let queue = OperationQueue()
     private(set) var isRunning = false
 
@@ -43,12 +48,26 @@ final class MotionSensorManager: ObservableObject {
                 self.onStateChange?(state, date)
             }
         }
+        if CMPedometer.isPedometerEventTrackingAvailable() {
+            pedometer.startEventUpdates { [weak self] event, _ in
+                guard let event else { return }
+                let stepping = event.type == .resume
+                let date = event.date
+                Task { @MainActor in
+                    guard let self else { return }
+                    self.isStepping = stepping
+                    self.onSteppingChange?(stepping, date)
+                }
+            }
+        }
     }
 
     func stop() {
         guard isRunning else { return }
         isRunning = false
         activityManager.stopActivityUpdates()
+        if CMPedometer.isPedometerEventTrackingAvailable() { pedometer.stopEventUpdates() }
+        isStepping = nil
     }
 
     /// Whether the phone was in a vehicle recently. nil when unknown.

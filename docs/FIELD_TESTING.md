@@ -24,4 +24,8 @@ Run these in your own garage after calibrating it. For each, note the floor save
 | 18 | Widget correction | When the widget shows "CONFIRM FLOOR", tap a floor button. | Widget switches to PARKED on that floor. |
 | 19 | Battery | Check *Settings > Battery* after a week. | Smart Parking well under 1–2% per day. |
 
-If a scenario fails, note the time, the floor you were on and the floor saved, then open the session in History: it shows the measured height, the uncertainty and the alternatives, which tells whether calibration, the baseline or park detection was off.
+If a scenario fails, open the session in History. The **Height recording** chart shows the height over time, the floor ranges, the green stretch used as the car's resting height, and when walking started:
+
+- Green stretch on the wrong band: the floor ranges are off. Re-calibrate that floor, recording both ends if the deck slopes.
+- Green stretch on a ramp or after the walk began: park detection was off. Export the recording (CSV) and share it so the thresholds can be tuned.
+- Whole line shifted up or down: the entrance baseline was off (late wake-up). Check the garage's location is set at the car entrance.

@@ -61,6 +61,26 @@ public struct FloorDetectionEngine: Sendable {
         return sqrt(noise * noise + baseline * baseline + drift * drift)
     }
 
+    /// Log-likelihood of measuring `h` on a floor. A single-spot floor is a
+    /// Gaussian; a sloped floor is a uniform band blurred by the measurement
+    /// noise, so every spot on the deck is equally likely and only the edges
+    /// are uncertain.
+    static func logLikelihood(_ h: Double, ref: FloorReference, sigma: Double) -> Double {
+        if ref.span < 0.05 {
+            let z = (h - ref.height) / sigma
+            return -0.5 * z * z - log(sigma)
+        }
+        let phi = { (x: Double) in 0.5 * (1 + erf(x / 2.0.squareRoot())) }
+        let mass = phi((h - ref.low) / sigma) - phi((h - ref.high) / sigma)
+        // Density of a uniform band convolved with a Gaussian; floor at a tiny
+        // value (in Gaussian-tail form) so far-away floors keep a finite score.
+        // Same scale as the Gaussian branch, which drops the -log(sqrt(2*pi))
+        // constant.
+        if mass > 1e-12 { return log(mass / ref.span) + 0.5 * log(2 * Double.pi) }
+        let z = ref.distance(to: h) / sigma
+        return -0.5 * z * z - log(sigma) - log(ref.span / sigma + 1)
+    }
+
     public func estimate(garage: Garage, measurement: FloorMeasurement, history: [ParkingSession]) -> FloorEstimate? {
         let refs = FloorReferenceModel.references(for: garage)
         guard !refs.isEmpty else { return nil }
@@ -97,9 +117,8 @@ public struct FloorDetectionEngine: Sendable {
             var lp = log(prior[ref.floorID] ?? 1)
             if let h = fusedHeight, let s = fusedSigma {
                 let sigma = sqrt(s * s + ref.sigma * ref.sigma)
-                let z = (h - ref.height) / sigma
-                bestZ = min(bestZ, abs(z))
-                lp += -0.5 * z * z - log(sigma)
+                bestZ = min(bestZ, ref.distance(to: h) / sigma)
+                lp += Self.logLikelihood(h, ref: ref, sigma: sigma)
             }
             logPosterior[ref.floorID] = lp
         }
@@ -145,6 +164,9 @@ public enum DetectionAnalyzer {
         public var longitude: Double?
         public var baseline: BaselineFinder.Result?
         public var segments: [VerticalSegment]
+        /// The flat stretch used as the car's resting height, if one was found.
+        public var plateau: AltitudeTrace.Plateau? = nil
+        public var walkStartedAt: Date? = nil
     }
 
     public static func analyze(
@@ -156,7 +178,7 @@ public enum DetectionAnalyzer {
         now: Date = Date()
     ) -> Result {
         let readings = checkpoint.readings.sorted { $0.timestamp < $1.timestamp }
-        let parkedAt = conclusion?.stoppedAt ?? readings.last?.timestamp ?? now
+        var parkedAt = conclusion?.stoppedAt ?? readings.last?.timestamp ?? now
 
         // Baseline: prefer the one fixed live, else search the trace.
         var baseline: BaselineFinder.Result?
@@ -169,16 +191,29 @@ public enum DetectionAnalyzer {
         }
 
         var measurement = FloorMeasurement()
-        var parked: AltitudeTrace.ParkedHeight?
+        var pressure: Double?
+        var plateau: AltitudeTrace.Plateau?
         if let baseline {
-            parked = AltitudeTrace.parkedHeight(readings: readings, stoppedAt: parkedAt,
-                                                walkStartedAt: conclusion?.walkStartedAt,
-                                                baseline: baseline.relativeAltitude)
-            if let parked {
+            if let conclusion,
+               let found = AltitudeTrace.parkedPlateau(readings: readings, conclusion: conclusion, notBefore: baseline.timestamp) {
+                // Preferred: the flat stretch where the car came to rest.
+                plateau = found
+                parkedAt = found.start
+                let minutes = found.start.timeIntervalSince(baseline.timestamp) / 60
+                measurement.barometricHeight = found.altitude - baseline.relativeAltitude
+                measurement.barometricSigma = engine.barometricSigma(noise: found.noiseSigma, baseline: baseline.sigma,
+                                                                     minutesSinceBaseline: minutes)
+                pressure = found.pressure
+            } else if let parked = AltitudeTrace.parkedHeight(readings: readings, stoppedAt: parkedAt,
+                                                              walkStartedAt: conclusion?.walkStartedAt,
+                                                              baseline: baseline.relativeAltitude) {
+                // No flat stretch (very short stop, noisy data): fall back to
+                // the readings around the stop, with extra uncertainty.
                 let minutes = parkedAt.timeIntervalSince(baseline.timestamp) / 60
                 measurement.barometricHeight = parked.height
-                measurement.barometricSigma = engine.barometricSigma(noise: parked.noiseSigma, baseline: baseline.sigma,
+                measurement.barometricSigma = engine.barometricSigma(noise: parked.noiseSigma * 1.5 + 0.3, baseline: baseline.sigma,
                                                                      minutesSinceBaseline: minutes)
+                pressure = parked.pressure
             }
         }
 
@@ -199,9 +234,10 @@ public enum DetectionAnalyzer {
         let lastFix = readings.last { $0.timestamp <= parkedAt && $0.latitude != nil && ($0.horizontalAccuracy ?? .infinity) <= 100 }
         return Result(estimate: estimate, parkedAt: parkedAt,
                       parkedHeight: estimate?.fusedHeight, heightSigma: estimate?.fusedSigma,
-                      pressure: parked?.pressure, latitude: lastFix?.latitude ?? garage.latitude,
+                      pressure: pressure, latitude: lastFix?.latitude ?? garage.latitude,
                       longitude: lastFix?.longitude ?? garage.longitude,
-                      baseline: baseline, segments: AltitudeTrace.segments(readings))
+                      baseline: baseline, segments: AltitudeTrace.segments(readings),
+                      plateau: plateau, walkStartedAt: conclusion?.walkStartedAt)
     }
 
     /// Applies an analysis result to a session.

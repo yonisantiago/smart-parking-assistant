@@ -42,6 +42,9 @@ final class GarageCalibrationManager: ObservableObject {
         for (floor, height) in zip(garage.sortedFloors.prefix(4), [0.0, 3.08, 6.41, 9.27]) {
             demo.record(floorID: floor.id, relativeAltitude: height, pressure: 101.3 - height / 83)
         }
+        if garage.sortedFloors.count > 2 {
+            demo.record(floorID: garage.sortedFloors[2].id, relativeAltitude: 7.62, pressure: 101.21, addSpot: true)
+        }
         self.garage = garage
         run = demo
         liveHeight = 9.31
@@ -76,7 +79,9 @@ final class GarageCalibrationManager: ObservableObject {
         }
     }
 
-    func record(floorID: UUID) async {
+    /// - Parameter addSpot: record another spot on the same floor (sloped
+    ///   decks) instead of replacing the earlier one.
+    func record(floorID: UUID, addSpot: Bool = false) async {
         guard phase == .ready, run != nil else { return }
         phase = .sampling(floorID)
         guard let average = await averageSample(duration: Self.sampleDuration) else {
@@ -85,7 +90,7 @@ final class GarageCalibrationManager: ObservableObject {
             return
         }
         run?.record(floorID: floorID, relativeAltitude: average.relativeAltitude, pressure: average.pressure,
-                    absoluteAltitude: barometer.latestAbsoluteAltitude)
+                    absoluteAltitude: barometer.latestAbsoluteAltitude, addSpot: addSpot)
         phase = .ready
     }
 

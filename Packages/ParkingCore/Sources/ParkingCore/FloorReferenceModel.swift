@@ -5,11 +5,35 @@ public struct FloorReference: Hashable, Sendable {
     public var floorID: UUID
     public var floorName: String
     public var floorIndex: Int
-    /// Metres relative to the entrance floor.
+    /// Metres relative to the entrance floor (centre of the band).
     public var height: Double
-    /// 1 sigma, metres.
+    /// 1 sigma, metres: measurement repeatability at the band's edges.
     public var sigma: Double
     public var source: Source
+    /// Height range of the floor. Sloped decks span a range: a spot near the
+    /// up-ramp can be 1-2 m higher than one near the down-ramp. Equal to
+    /// `height` for a floor measured at a single spot.
+    public var low: Double
+    public var high: Double
+
+    public init(floorID: UUID, floorName: String, floorIndex: Int, height: Double, sigma: Double,
+                source: Source, low: Double? = nil, high: Double? = nil) {
+        self.floorID = floorID
+        self.floorName = floorName
+        self.floorIndex = floorIndex
+        self.height = height
+        self.sigma = sigma
+        self.source = source
+        self.low = low ?? height
+        self.high = high ?? height
+    }
+
+    public var span: Double { high - low }
+
+    /// Distance from a height to the band (0 inside).
+    public func distance(to h: Double) -> Double {
+        h < low ? low - h : (h > high ? h - high : 0)
+    }
 
     public enum Source: String, Sendable {
         case calibrated
@@ -41,9 +65,14 @@ public enum FloorReferenceModel {
         }
         if let stats = weightedStats(floor.calibrationSamples) {
             let onlyLearned = !floor.calibrationSamples.contains { $0.source == .calibration }
+            let source: FloorReference.Source = onlyLearned ? .learned : .calibrated
+            if let band = band(floor.calibrationSamples) {
+                return FloorReference(floorID: floor.id, floorName: floor.displayName, floorIndex: floor.floorIndex,
+                                      height: (band.low + band.high) / 2, sigma: minimumCalibratedSigma,
+                                      source: source, low: band.low, high: band.high)
+            }
             return FloorReference(floorID: floor.id, floorName: floor.displayName, floorIndex: floor.floorIndex,
-                                  height: stats.mean, sigma: stats.sigma,
-                                  source: onlyLearned ? .learned : .calibrated)
+                                  height: stats.mean, sigma: stats.sigma, source: source)
         }
         if let configured = floor.configuredHeight {
             return FloorReference(floorID: floor.id, floorName: floor.displayName, floorIndex: floor.floorIndex,
@@ -54,6 +83,20 @@ public enum FloorReferenceModel {
         let sigma = spacingBaseSigma + 0.35 * abs(steps)
         return FloorReference(floorID: floor.id, floorName: floor.displayName, floorIndex: floor.floorIndex,
                               height: steps * garage.defaultFloorHeight, sigma: sigma, source: .spacingEstimate)
+    }
+
+    /// Spread above which samples describe a sloped floor (a band) rather than
+    /// repeated measurements of one spot.
+    public static let bandThreshold = 0.6
+
+    /// Height band covered by the samples, or nil for a single-spot floor.
+    /// With many samples the extreme 10% on each side are ignored as noise.
+    static func band(_ samples: [CalibrationSample]) -> (low: Double, high: Double)? {
+        let heights = samples.filter { $0.weight > 0 && $0.relativeHeight.isFinite }.map(\.relativeHeight).sorted()
+        guard heights.count >= 2 else { return nil }
+        let trim = heights.count >= 6 ? heights.count / 10 : 0
+        let low = heights[trim], high = heights[heights.count - 1 - trim]
+        return high - low >= bandThreshold ? (low, high) : nil
     }
 
     /// Weighted mean and a sigma that shrinks with more samples but never below
@@ -75,8 +118,9 @@ public enum FloorReferenceModel {
         for i in garage.floors.indices {
             let floor = garage.floors[i]
             if let stats = weightedStats(floor.calibrationSamples) {
-                garage.floors[i].referenceAltitude = stats.mean
-                garage.floors[i].referenceSigma = stats.sigma
+                let b = band(floor.calibrationSamples)
+                garage.floors[i].referenceAltitude = b.map { ($0.low + $0.high) / 2 } ?? stats.mean
+                garage.floors[i].referenceSigma = b == nil ? stats.sigma : minimumCalibratedSigma
                 garage.floors[i].referencePressure = floor.calibrationSamples.max { $0.timestamp < $1.timestamp }?.pressure
             } else {
                 let ref = reference(for: floor, entranceIndex: entranceIndex, garage: garage)
@@ -112,7 +156,7 @@ public enum FloorLearning {
         let ref = FloorReferenceModel.reference(for: floor, entranceIndex: entranceIndex, garage: garage)
         if ref.source == .calibrated || ref.source == .learned {
             let combined = sqrt(ref.sigma * ref.sigma + sigma * sigma)
-            if abs(height - ref.height) > outlierSigmas * combined { return garage }
+            if ref.distance(to: height) > outlierSigmas * combined { return garage }
         }
         // Also remove any sample this session left on another floor (a correction).
         for i in garage.floors.indices {

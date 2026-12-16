@@ -76,6 +76,7 @@ jobs:
             shoot 09-onboarding parked onboarding
             shoot 10-widgets-1 parked widgets1
             shoot 11-widgets-2 parked widgets2
+            shoot 12-height-recording parked trace
           done
           ls -la shots
 

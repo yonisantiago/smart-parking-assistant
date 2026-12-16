@@ -6,6 +6,7 @@ struct RootView: View {
     @State private var demoGarage: Garage?
     @State private var demoCalibration: Garage?
     @State private var demoWidgetPage: IdentifiedInt?
+    @State private var demoTraceSession: IdentifiedUUID?
 
     var body: some View {
         TabView(selection: $model.selectedTab) {
@@ -45,6 +46,17 @@ struct RootView: View {
         .sheet(item: $demoCalibration) { garage in
             NavigationStack { CalibrationView(garage: garage) }
         }
+        .sheet(item: $demoTraceSession) { item in
+            NavigationStack {
+                Form {
+                    if let session = model.db.session(id: item.id) {
+                        TraceSection(session: session, garage: model.garage(for: session))
+                    }
+                }
+                .navigationTitle("Parked on P3 · 8:42 AM")
+                .navigationBarTitleDisplayMode(.inline)
+            }
+        }
         .fullScreenCover(item: $demoWidgetPage) { page in
             WidgetGalleryView(page: page.id)
         }
@@ -64,6 +76,8 @@ struct RootView: View {
                 AppServices.shared.calibration.loadDemoRun(garage: g)
                 demoCalibration = g
             }
+        case "trace":
+            if let id = model.db.latestSession?.id { demoTraceSession = IdentifiedUUID(id: id) }
         case "widgets1": demoWidgetPage = IdentifiedInt(id: 1)
         case "widgets2": demoWidgetPage = IdentifiedInt(id: 2)
         default: break

@@ -39,6 +39,7 @@ final class ParkingDetectionCoordinator: ObservableObject {
     private var detector = ParkDetector()
     private var latestLocation: CLLocation?
     private var latestMotion: MotionState = .unknown
+    private var latestStepping: Bool?
     private var barometerToken: UUID?
     private var timer: Timer?
     private var lastPersist = Date.distantPast
@@ -69,6 +70,7 @@ final class ParkingDetectionCoordinator: ObservableObject {
             Task { await self.handleSignificantChange(loc) }
         }
         motion.onStateChange = { [weak self] state, date in self?.ingest(motion: state, at: date) }
+        motion.onSteppingChange = { [weak self] stepping, date in self?.ingest(stepping: stepping, at: date) }
     }
 
     // MARK: Arrival / departure
@@ -217,7 +219,7 @@ final class ParkingDetectionCoordinator: ObservableObject {
     }
 
     private func makeReading(at date: Date) -> SensorReading {
-        var r = SensorReading(timestamp: date, motionState: latestMotion)
+        var r = SensorReading(timestamp: date, motionState: latestMotion, stepping: latestStepping)
         if let loc = latestLocation, date.timeIntervalSince(loc.timestamp) < 15 {
             r.latitude = loc.coordinate.latitude
             r.longitude = loc.coordinate.longitude
@@ -254,6 +256,11 @@ final class ParkingDetectionCoordinator: ObservableObject {
         latestLocation = loc
         // Without a barometer, location updates drive the pipeline.
         if isDetecting && !barometer.isAvailable { record(makeReading(at: loc.timestamp)) }
+    }
+
+    private func ingest(stepping: Bool, at date: Date) {
+        latestStepping = stepping
+        if isDetecting && !barometer.isAvailable { record(makeReading(at: max(date, Date()))) }
     }
 
     private func ingest(motion state: MotionState, at date: Date) {
@@ -333,6 +340,7 @@ final class ParkingDetectionCoordinator: ObservableObject {
     private func reset() {
         checkpoint = nil
         garage = nil
+        latestStepping = nil
         isDetecting = false
         activeGarageName = nil
         liveHeight = nil
@@ -351,6 +359,8 @@ final class ParkingDetectionCoordinator: ObservableObject {
             db.upsert(session: s)
             return (s, db.settings)
         }
+        // Keep the recording so a wrong floor can be inspected and exported.
+        store.traces.save(DetectionTrace(checkpoint: cp, result: result, conclusion: conclusion))
         reset()
         lastEvent = "Parked: \(saved.0?.floorName ?? "unknown") (\(conclusion?.reason.rawValue ?? "timeout"))"
         widgets.reload()
