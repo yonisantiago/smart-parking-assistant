@@ -60,6 +60,17 @@ final class ParkingSessionManager {
         didChange()
     }
 
+    /// A change made on the Apple Watch.
+    func apply(_ command: WatchCommand) {
+        if case .confirm(let sessionID, let floorID) = command {
+            confirm(sessionID: sessionID, floorID: floorID)
+            return
+        }
+        store.update { db in db.apply(command) }
+        if case .markLeft(let sessionID) = command { notifications.clear(sessionID: sessionID) }
+        didChange()
+    }
+
     func markLeft(sessionID: UUID) {
         store.update { db in
             guard var s = db.session(id: sessionID) else { return }

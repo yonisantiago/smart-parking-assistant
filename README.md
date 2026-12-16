@@ -17,6 +17,7 @@ No account, no backend, no tracking. Everything is stored on the iPhone.
 - [Status](#status)
 - [Build, sign and install](#build-sign-and-install-on-your-iphone)
 - [First-time setup in the app](#first-time-setup-in-the-app)
+- [Apple Watch](#apple-watch)
 - [How detection works](#how-detection-works)
 - [What runs in the background](#what-runs-in-the-background-and-what-needs-the-app-open)
 - [Architecture](#architecture)
@@ -65,9 +66,10 @@ All screenshots (light and dark) are in [docs/screenshots](docs/screenshots).
 | Widget: small, medium, large, Lock Screen (circular, rectangular, inline) | Done |
 | Interactive widget floor confirmation (App Intents) | Done |
 | Siri / Shortcuts "Where did I park?" | Done |
+| Apple Watch app, watch face complications, confirm or change the floor from the wrist | Done, not yet tried on a real watch |
 | Real-garage field testing | **Not done yet**: needs your iPhone and garage. See [docs/FIELD_TESTING.md](docs/FIELD_TESTING.md) |
 
-The core logic (`Packages/ParkingCore`) is built and tested with `swift test`. The iOS app and widget are built for the iOS Simulator by GitHub Actions on every push (see `.github/workflows/build.yml`).
+The core logic (`Packages/ParkingCore`) is built and tested with `swift test`. The iOS app, widget and Apple Watch app are built for the simulators by GitHub Actions on every push (see `.github/workflows/build.yml`).
 
 ## Build, sign and install on your iPhone
 
@@ -82,13 +84,13 @@ You need a Mac with Xcode 16 or newer, and an iPhone on iOS 17 or newer (an iPho
    ```
 
    - `DEVELOPMENT_TEAM`: your Team ID. In Xcode, open *Settings > Accounts*, add your Apple ID, and select it; the Team ID is shown there (or at developer.apple.com > Membership).
-   - `BUNDLE_ID_PREFIX`: any reverse-DNS prefix you own, such as `com.yourname`. Bundle IDs become `com.yourname.smartparking` and `com.yourname.smartparking.widget`, and the App Group becomes `group.com.yourname.smartparking`.
+   - `BUNDLE_ID_PREFIX`: any reverse-DNS prefix you own, such as `com.yourname`. Bundle IDs become `com.yourname.smartparking` and `com.yourname.smartparking.widget` (plus `.watchkitapp` and `.watchkitapp.widget` for the Apple Watch app), and the App Group becomes `group.com.yourname.smartparking`.
 
    This file is git-ignored, so your Team ID never ends up in the repository.
 
 3. **Open the project**: `open SmartParking.xcodeproj`. The project is generated from `project.yml` with [XcodeGen](https://github.com/yonaskolb/XcodeGen). It is committed, so you don't need XcodeGen unless you change `project.yml` (then run `brew install xcodegen && xcodegen generate`).
 
-4. **Check signing.** Select the project, then the `SmartParking` target, *Signing & Capabilities*. Your team should be selected, with the *App Groups* capability showing `group.<your prefix>.smartparking`. Do the same for the `ParkingWidgetExtension` target. With automatic signing, Xcode registers the IDs and App Group for you.
+4. **Check signing.** Select the project, then the `SmartParking` target, *Signing & Capabilities*. Your team should be selected, with the *App Groups* capability showing `group.<your prefix>.smartparking`. Do the same for the `ParkingWidgetExtension`, `SmartParkingWatch` and `SmartParkingWatchWidgetExtension` targets. With automatic signing, Xcode registers the IDs and App Group for you.
 
 5. **Prepare the iPhone.** Connect it by cable, unlock it, and tap *Trust*. Turn on *Settings > Privacy & Security > Developer Mode* and restart when asked.
 
@@ -105,6 +107,25 @@ You need a Mac with Xcode 16 or newer, and an iPhone on iOS 17 or newer (an iPho
 5. **Don't force-quit the app** from the App Switcher. iOS does not wake apps the user swiped away until they are opened again, so detection would silently stop. Leaving it in the background costs no battery.
 
 After that, nothing needs to be opened. When the floor is uncertain you get a notification with buttons for the likely floors, and the widget shows the same buttons.
+
+## Apple Watch
+
+The watch app is optional and installs together with the iPhone app. Detection still runs only on the iPhone (it has the barometer reading from the car ride); the watch shows the result and lets you fix it.
+
+- **Watch face complication** (circular, corner, rectangular, inline) and **Smart Stack widget** showing the floor, for example `P3`, or `P3?` while it needs confirming. Tap it to open the watch app.
+- **Watch app**: the floor in large type, the garage and time. When the floor is uncertain, one tap on *Parked on P2 / P3 / P4* confirms it; *Other floor…* and *Change floor* open a list of the garage's floors (top floor first). *Save floor* records a floor by hand if nothing was detected, and *I've left* clears it.
+- **Notifications on the wrist.** When your iPhone is locked and the watch is on your wrist, the parking notification appears on the watch with the same *Parked on P3* buttons. Those buttons are handled by the iPhone in the background, so they work even if the watch app isn't open. *Other floor…* opens the floor list on the watch. On Apple Watch Series 9, Ultra 2 and later, a double tap picks the first button (the best guess).
+
+**How it syncs.** WatchConnectivity, directly between your iPhone and watch: no server, no iCloud, and no paid-only capability. After every change the iPhone sends the watch a small copy of the current state (the last few sessions and the garages' floor names, without calibration data). If the complication is on your watch face, parked and uncertain changes are pushed with priority, so the face updates within seconds (watchOS allows about 50 of these a day; this app uses one or two per parking). Changes made on the watch go back to the iPhone right away if it's nearby, or are queued and delivered when it is; the watch shows them immediately either way.
+
+**Installing it.**
+
+1. Pair the watch with the iPhone as usual. On the watch, turn on *Settings > Privacy & Security > Developer Mode* (it appears after Xcode has seen the watch once; keep the watch on its charger, unlocked and near the Mac the first time, which can take a few minutes).
+2. In Xcode, check signing for the `SmartParkingWatch` and `SmartParkingWatchWidgetExtension` targets as in step 4 above.
+3. Run the `SmartParking` scheme on your iPhone. The watch app installs automatically if *Automatic App Install* is on in the iPhone's Watch app; otherwise open the Watch app on the iPhone, scroll to *Smart Parking* and tap *Install*. To debug the watch app itself, run the `SmartParkingWatch` scheme with your watch as the destination.
+4. Long-press the watch face, *Edit*, *Complications*, and choose *Smart Parking*.
+
+**With a free Apple ID**, the watch app expires after 7 days like the iPhone app; re-running from Xcode refreshes both. A free account can only register 10 new app IDs per week, and the watch adds 2 to the 2 the iPhone app already uses, so the first install uses 4. If Xcode says you've hit the limit, wait a few days or reuse an existing prefix rather than changing `BUNDLE_ID_PREFIX`.
 
 ## How detection works
 
@@ -183,6 +204,8 @@ SmartParking (app target)              ParkingWidgetExtension
 | NotificationManager | `App/Sources/Services/NotificationManager.swift` | Local notifications with floor action buttons |
 | GarageManager | `App/Sources/Services/GarageManager.swift` | Garage CRUD, keeps geofences in sync |
 | Storage | `Packages/ParkingCore/.../ParkingStore.swift` | One JSON document in the App Group container |
+| WatchSyncManager | `App/Sources/Services/WatchSyncManager.swift` + `WatchSync.swift` | Sends the state to the Apple Watch, applies floor confirmations from it |
+| Watch app | `Watch/App/Sources/*`, `Watch/Widget/Sources/WatchComplication.swift` | Watch UI, its own copy of the data, complications |
 
 **Storage choice.** The data is tiny (a few garages, at most 500 sessions) and is written by three processes: the app, the widget extension and App Intents. A single JSON file with atomic writes and `NSFileCoordinator` is simpler and more robust across processes than SwiftData or Core Data here, needs no migrations framework, and lets the same code run in Linux unit tests. A corrupt file is backed up rather than silently discarded.
 
@@ -190,8 +213,8 @@ SmartParking (app target)              ParkingWidgetExtension
 
 ## Testing
 
-- **Unit tests** (run anywhere with Swift 5.9+): `cd Packages/ParkingCore && swift test`. 30 tests. The field scenarios reproduce real-world reports: ramps that iOS labels as "stationary", a walking label that lags 12 s, the phone on a stand picked up 45 s after parking, a short walk straight into an elevator, stairs right after parking, parking at either end of a sloped deck, and the ambiguous gap between decks. The previous algorithm failed 5 of these 9 scenarios; the current one passes all. The other tests cover simulated drives to every floor of an unevenly spaced garage, elevator rides after parking, weather drift, a missing GPS baseline, split levels, outliers, history-only guesses, short stops at the barrier, walking without driving, the shared store, the widget display states, deep links, duplicate prevention, drive-throughs, calibration runs and floor naming.
-- **CI**: every push runs the unit tests on Linux and builds the app and widget for the iOS Simulator on macOS.
+- **Unit tests** (run anywhere with Swift 5.9+): `cd Packages/ParkingCore && swift test`. 35 tests. The field scenarios reproduce real-world reports: ramps that iOS labels as "stationary", a walking label that lags 12 s, the phone on a stand picked up 45 s after parking, a short walk straight into an elevator, stairs right after parking, parking at either end of a sloped deck, and the ambiguous gap between decks. The previous algorithm failed 5 of these 9 scenarios; the current one passes all. The other tests cover simulated drives to every floor of an unevenly spaced garage, elevator rides after parking, weather drift, a missing GPS baseline, split levels, outliers, history-only guesses, short stops at the barrier, walking without driving, the shared store, the widget display states, deep links, duplicate prevention, drive-throughs, calibration runs, floor naming and the Apple Watch sync (trimmed payload, commands from the watch, merging).
+- **CI**: every push runs the unit tests on Linux and builds the app and widget for the iOS Simulator, and the Apple Watch app and complications for the watchOS Simulator, on macOS.
 - **Field testing**: [docs/FIELD_TESTING.md](docs/FIELD_TESTING.md) lists the real-garage scenarios from the spec (ramps up and down, elevators, losing GPS, suspended or terminated app, restarts, stale widget) with what should happen in each.
 
 ## Known limitations
