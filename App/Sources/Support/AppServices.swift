@@ -15,6 +15,7 @@ final class AppServices {
     let barometer: BarometerManager
     let notifications: NotificationManager
     let widgets: WidgetDataManager
+    let watch: WatchSyncManager
     let sessions: ParkingSessionManager
     let garages: GarageManager
     let calibration: GarageCalibrationManager
@@ -28,6 +29,8 @@ final class AppServices {
         barometer = BarometerManager()
         notifications = NotificationManager()
         widgets = WidgetDataManager()
+        watch = WatchSyncManager(store: store)
+        widgets.watch = watch
         sessions = ParkingSessionManager(store: store, widgets: widgets, notifications: notifications)
         garages = GarageManager(store: store, location: location, widgets: widgets)
         calibration = GarageCalibrationManager(barometer: barometer, garages: garages)
@@ -41,6 +44,12 @@ final class AppServices {
         notifications.onOpenSession = { [weak self] sessionID in
             self?.model.open(.confirm(sessionID))
         }
+        watch.onCommand = { [weak self] command in
+            self?.sessions.apply(command)
+        }
+        // Activated here, not in start(), because a message from the watch can
+        // launch the app in the background.
+        if !AppConfig.isDemoMode { watch.activate() }
     }
 
     /// Called at every launch and when returning to the foreground.
@@ -52,6 +61,7 @@ final class AppServices {
         }
         motion.refreshAuthorization()
         model.reload()
+        watch.push()
     }
 
     // MARK: Background refresh

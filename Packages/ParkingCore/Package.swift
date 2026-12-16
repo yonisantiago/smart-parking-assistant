@@ -7,7 +7,7 @@ import PackageDescription
 // the widget extension and App Intents, and its tests run on macOS and Linux.
 let package = Package(
     name: "ParkingCore",
-    platforms: [.iOS(.v17), .macOS(.v14)],
+    platforms: [.iOS(.v17), .watchOS(.v10), .macOS(.v14)],
     products: [
         .library(name: "ParkingCore", targets: ["ParkingCore"]),
     ],

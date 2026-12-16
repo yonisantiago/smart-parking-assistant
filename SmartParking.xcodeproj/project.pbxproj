@@ -11,25 +11,43 @@
 		04F170BF037913A137363B49 /* ParkingIntents.swift in Sources */ = {isa = PBXBuildFile; fileRef = C1702D3AEA35B1F4B7C90FA9 /* ParkingIntents.swift */; };
 		0A2BF564B71691F7584BBB5B /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = DA584AAE3C77B8B207C6FD80 /* Assets.xcassets */; };
 		1076B04FEB6B74B892CFD25C /* WidgetViews.swift in Sources */ = {isa = PBXBuildFile; fileRef = E2843E73676477222F5D5272 /* WidgetViews.swift */; };
+		1249B38284311575833C26C4 /* WatchComplication.swift in Sources */ = {isa = PBXBuildFile; fileRef = DE9F045FB132C4F7A1ECB0DF /* WatchComplication.swift */; };
+		13CA304B3C7D3C666874C7B2 /* Theme.swift in Sources */ = {isa = PBXBuildFile; fileRef = 043464556D3CED520F0FD3FD /* Theme.swift */; };
+		140C41C0C82AF6FA5322FB1C /* ParkingCore in Frameworks */ = {isa = PBXBuildFile; productRef = BD440653D75A688A8B9825FF /* ParkingCore */; };
 		162016CF23A23B430DCD2B7C /* WidgetDataManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = FE19E9BD31B9D09080A72B72 /* WidgetDataManager.swift */; };
 		17832BD429F934A47C7C8E24 /* AppConfig.swift in Sources */ = {isa = PBXBuildFile; fileRef = BD3833CEF2B267FB78E1E239 /* AppConfig.swift */; };
 		17B42C4BE14130020929067E /* WidgetKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 809D28DE842A7A53A2E9B044 /* WidgetKit.framework */; };
 		1C493DDFA31B4BC531780288 /* AppConfig.swift in Sources */ = {isa = PBXBuildFile; fileRef = BD3833CEF2B267FB78E1E239 /* AppConfig.swift */; };
+		27D97A4300FBC75FD57D3952 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = D05C8F23A1559B68A5BB584E /* Assets.xcassets */; };
 		2C46F7690A88920FB3CEB73C /* SettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1B9D57022EEE21A524411F15 /* SettingsView.swift */; };
 		34F3B4FC63E09E1988FF9A07 /* WidgetViews.swift in Sources */ = {isa = PBXBuildFile; fileRef = E2843E73676477222F5D5272 /* WidgetViews.swift */; };
+		363F2B1739413D153B053346 /* SmartParkingWatch.app in Embed Watch Content */ = {isa = PBXBuildFile; fileRef = 13238DBAB21A717AE72AA54C /* SmartParkingWatch.app */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+		426E0590122F9A4E9354292F /* ParkingEntry.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1E8FB9AC750DA057F556A874 /* ParkingEntry.swift */; };
 		46418CA52C352E7A4CF51D23 /* GarageCalibrationManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3A62DC65E0CD04A720E77E59 /* GarageCalibrationManager.swift */; };
 		48875026DDB5AD7868FA8EBB /* ParkingCore in Frameworks */ = {isa = PBXBuildFile; productRef = EDDB18415474F0AE37286264 /* ParkingCore */; };
 		52703C9B863F2588A9AA9276 /* DashboardView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 138F29DAE37F36E5967E3926 /* DashboardView.swift */; };
 		539F116505D963764AA5AB7F /* HistoryView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9711D46E7FE32AA28E1AE495 /* HistoryView.swift */; };
+		5597DB54F75452D1C641973C /* DemoData.swift in Sources */ = {isa = PBXBuildFile; fileRef = 195F0A7FC47E87DF153BFAD9 /* DemoData.swift */; };
 		57CC5D32296E7D6E2346F2C2 /* AppServices.swift in Sources */ = {isa = PBXBuildFile; fileRef = 86E599F858652BDBB2564715 /* AppServices.swift */; };
+		5D65F3BDBDE2C9368AF2C53A /* ParkingEntry.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1E8FB9AC750DA057F556A874 /* ParkingEntry.swift */; };
 		5DC18D2FBEED15ED85B3D298 /* ParkingWidgetExtension.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = 768DDFD137D6DC6920A7387B /* ParkingWidgetExtension.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+		629D671EBCF263427C061217 /* ParkingEntry.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1E8FB9AC750DA057F556A874 /* ParkingEntry.swift */; };
+		65BC416DC5900706F8E81C4E /* WidgetKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 809D28DE842A7A53A2E9B044 /* WidgetKit.framework */; };
 		686B646485FF4D2C94F1DCA3 /* GaragesView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A19EC16D171388C95EBD3E4C /* GaragesView.swift */; };
+		69CFC2AAB6539DC9992523AD /* AppConfig.swift in Sources */ = {isa = PBXBuildFile; fileRef = BD3833CEF2B267FB78E1E239 /* AppConfig.swift */; };
+		7ADC9620E8B46F0DBD61FD12 /* WatchRootView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6B3F35CD4928200DBB3138A1 /* WatchRootView.swift */; };
+		7EB2E6F719F3004D4A622876 /* SmartParkingWatchApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 116DEFC469C49E39F3EE9F7C /* SmartParkingWatchApp.swift */; };
+		80655211A2BB6FF23C6253E7 /* ParkingEntry.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1E8FB9AC750DA057F556A874 /* ParkingEntry.swift */; };
 		81F3E207912BF768C01B4556 /* ParkingShortcuts.swift in Sources */ = {isa = PBXBuildFile; fileRef = 292866B8300EA16EAA287C38 /* ParkingShortcuts.swift */; };
+		8274E812FA6A55443F02F689 /* Theme.swift in Sources */ = {isa = PBXBuildFile; fileRef = 043464556D3CED520F0FD3FD /* Theme.swift */; };
 		8457A0A490380DD082AB00F1 /* ParkingIntents.swift in Sources */ = {isa = PBXBuildFile; fileRef = C1702D3AEA35B1F4B7C90FA9 /* ParkingIntents.swift */; };
+		8B5B13D20CD191CF4DF4A74E /* DemoData.swift in Sources */ = {isa = PBXBuildFile; fileRef = 195F0A7FC47E87DF153BFAD9 /* DemoData.swift */; };
+		8C67ACAB4A25AAAEC58FDC04 /* SwiftUI.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 99986A4D6CE2850A115FF9C6 /* SwiftUI.framework */; };
 		8F2AC53BD8E81D33D5539856 /* ParkingDetectionCoordinator.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1EEA443914B29D96645E64AB /* ParkingDetectionCoordinator.swift */; };
 		93468E9E507747F691B1B8FA /* Theme.swift in Sources */ = {isa = PBXBuildFile; fileRef = 043464556D3CED520F0FD3FD /* Theme.swift */; };
 		973EE4C892E62CDD9CEFA2AD /* GarageManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 95F63758734E4139D386030D /* GarageManager.swift */; };
 		995B423163DCB4923F4F80DE /* LocationManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2058B4A8D65D45265DB94E3F /* LocationManager.swift */; };
+		9A1E289564F33C77E62CF898 /* WatchSyncManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = EC50648C3B04910171A53E3D /* WatchSyncManager.swift */; };
 		9CE23166403D93E534F0F062 /* SmartParkingApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4BB416220DDD1798D09E7928 /* SmartParkingApp.swift */; };
 		A060D040B7D738F8DB67F16F /* SwiftUI.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 99986A4D6CE2850A115FF9C6 /* SwiftUI.framework */; };
 		A2A42429D18759B61B903E6A /* ParkingCore in Frameworks */ = {isa = PBXBuildFile; productRef = AE262267271CD7A54F4BCC87 /* ParkingCore */; };
@@ -46,9 +64,27 @@
 		EA164F68CC498938D5574F85 /* DemoData.swift in Sources */ = {isa = PBXBuildFile; fileRef = 195F0A7FC47E87DF153BFAD9 /* DemoData.swift */; };
 		EC410C5E30401E523C23D3DF /* Theme.swift in Sources */ = {isa = PBXBuildFile; fileRef = 043464556D3CED520F0FD3FD /* Theme.swift */; };
 		F1B42AFD04A4E3432CF1E2A7 /* CalibrationView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 96B64A023CEA5691E96E7536 /* CalibrationView.swift */; };
+		F67BC957703B496CD0DBDBA3 /* ParkingCore in Frameworks */ = {isa = PBXBuildFile; productRef = 9CF33E270AA5EE52AF850B76 /* ParkingCore */; };
+		F9612636ACF3DF050F7A51B3 /* AppConfig.swift in Sources */ = {isa = PBXBuildFile; fileRef = BD3833CEF2B267FB78E1E239 /* AppConfig.swift */; };
+		FA7F5152293D699CF546B6D8 /* SmartParkingWatchWidgetExtension.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = 5D547AAD6C946935FBCC70D8 /* SmartParkingWatchWidgetExtension.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+		FC86F9B9DDAA1BF72ABEB574 /* WatchModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = E4D47D55861B7A1942E9B48B /* WatchModel.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
+		2D782695C8A0F127F14260A9 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 40FD470C737EB69B3A841C86 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 9723E2A31D33946A11BB8A3C;
+			remoteInfo = SmartParkingWatchWidgetExtension;
+		};
+		A70E61B1D27F22E2E9EF6828 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 40FD470C737EB69B3A841C86 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 1AC66EDC62CE33565643981A;
+			remoteInfo = SmartParkingWatch;
+		};
 		BC0693633E2714DE9671923C /* PBXContainerItemProxy */ = {
 			isa = PBXContainerItemProxy;
 			containerPortal = 40FD470C737EB69B3A841C86 /* Project object */;
@@ -70,14 +106,39 @@
 			name = "Embed Foundation Extensions";
 			runOnlyForDeploymentPostprocessing = 0;
 		};
+		21BD407D5B7B730BA6C4E3B2 /* Embed Watch Content */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "$(CONTENTS_FOLDER_PATH)/Watch";
+			dstSubfolderSpec = 16;
+			files = (
+				363F2B1739413D153B053346 /* SmartParkingWatch.app in Embed Watch Content */,
+			);
+			name = "Embed Watch Content";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		3370298D9430264B46D4AAA2 /* Embed Foundation Extensions */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "";
+			dstSubfolderSpec = 13;
+			files = (
+				FA7F5152293D699CF546B6D8 /* SmartParkingWatchWidgetExtension.appex in Embed Foundation Extensions */,
+			);
+			name = "Embed Foundation Extensions";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 /* End PBXCopyFilesBuildPhase section */
 
 /* Begin PBXFileReference section */
 		0081E9A6BF67A5CD6292CEAA /* ParkingSessionManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ParkingSessionManager.swift; sourceTree = "<group>"; };
 		043464556D3CED520F0FD3FD /* Theme.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Theme.swift; sourceTree = "<group>"; };
+		116DEFC469C49E39F3EE9F7C /* SmartParkingWatchApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SmartParkingWatchApp.swift; sourceTree = "<group>"; };
+		13238DBAB21A717AE72AA54C /* SmartParkingWatch.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = SmartParkingWatch.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		138F29DAE37F36E5967E3926 /* DashboardView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DashboardView.swift; sourceTree = "<group>"; };
 		195F0A7FC47E87DF153BFAD9 /* DemoData.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DemoData.swift; sourceTree = "<group>"; };
 		1B9D57022EEE21A524411F15 /* SettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsView.swift; sourceTree = "<group>"; };
+		1E8FB9AC750DA057F556A874 /* ParkingEntry.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ParkingEntry.swift; sourceTree = "<group>"; };
 		1EEA443914B29D96645E64AB /* ParkingDetectionCoordinator.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ParkingDetectionCoordinator.swift; sourceTree = "<group>"; };
 		2058B4A8D65D45265DB94E3F /* LocationManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LocationManager.swift; sourceTree = "<group>"; };
 		292866B8300EA16EAA287C38 /* ParkingShortcuts.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ParkingShortcuts.swift; sourceTree = "<group>"; };
@@ -86,8 +147,10 @@
 		3DF0FB70E7337A8B02836240 /* ParkingCore */ = {isa = PBXFileReference; lastKnownFileType = folder; name = ParkingCore; path = Packages/ParkingCore; sourceTree = SOURCE_ROOT; };
 		419703921FBD26523DBC5BAC /* NotificationManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NotificationManager.swift; sourceTree = "<group>"; };
 		4BB416220DDD1798D09E7928 /* SmartParkingApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SmartParkingApp.swift; sourceTree = "<group>"; };
+		5D547AAD6C946935FBCC70D8 /* SmartParkingWatchWidgetExtension.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = SmartParkingWatchWidgetExtension.appex; sourceTree = BUILT_PRODUCTS_DIR; };
 		5DBA70177DADEF5EDF299EBD /* BarometerManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BarometerManager.swift; sourceTree = "<group>"; };
 		611A4A43675686E0660C91E8 /* SmartParking.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = SmartParking.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		6B3F35CD4928200DBB3138A1 /* WatchRootView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WatchRootView.swift; sourceTree = "<group>"; };
 		768DDFD137D6DC6920A7387B /* ParkingWidgetExtension.appex */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = "wrapper.app-extension"; path = ParkingWidgetExtension.appex; sourceTree = BUILT_PRODUCTS_DIR; };
 		809D28DE842A7A53A2E9B044 /* WidgetKit.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = WidgetKit.framework; path = System/Library/Frameworks/WidgetKit.framework; sourceTree = SDKROOT; };
 		8485101C6E7C24B0AF6DAD50 /* WidgetGalleryView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WidgetGalleryView.swift; sourceTree = "<group>"; };
@@ -103,9 +166,13 @@
 		B865B921314029064764537A /* Signing.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = Signing.xcconfig; sourceTree = "<group>"; };
 		BD3833CEF2B267FB78E1E239 /* AppConfig.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppConfig.swift; sourceTree = "<group>"; };
 		C1702D3AEA35B1F4B7C90FA9 /* ParkingIntents.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ParkingIntents.swift; sourceTree = "<group>"; };
+		D05C8F23A1559B68A5BB584E /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		D6442BAF0BB645D0C1AD409F /* MotionSensorManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MotionSensorManager.swift; sourceTree = "<group>"; };
 		DA584AAE3C77B8B207C6FD80 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		DE9F045FB132C4F7A1ECB0DF /* WatchComplication.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WatchComplication.swift; sourceTree = "<group>"; };
 		E2843E73676477222F5D5272 /* WidgetViews.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WidgetViews.swift; sourceTree = "<group>"; };
+		E4D47D55861B7A1942E9B48B /* WatchModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WatchModel.swift; sourceTree = "<group>"; };
+		EC50648C3B04910171A53E3D /* WatchSyncManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WatchSyncManager.swift; sourceTree = "<group>"; };
 		FAF5EEA9BDBE975E46CF6C9E /* ParkingWidget.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ParkingWidget.swift; sourceTree = "<group>"; };
 		FE19E9BD31B9D09080A72B72 /* WidgetDataManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WidgetDataManager.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
@@ -116,6 +183,24 @@
 			buildActionMask = 2147483647;
 			files = (
 				48875026DDB5AD7868FA8EBB /* ParkingCore in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		0B3BF3CF0934DF4AF43D4005 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				F67BC957703B496CD0DBDBA3 /* ParkingCore in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		6A411BEA71098EB891531E21 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				140C41C0C82AF6FA5322FB1C /* ParkingCore in Frameworks */,
+				65BC416DC5900706F8E81C4E /* WidgetKit.framework in Frameworks */,
+				8C67ACAB4A25AAAEC58FDC04 /* SwiftUI.framework in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -181,6 +266,23 @@
 			path = Config;
 			sourceTree = "<group>";
 		};
+		70A16776B2820EE3DFE028CA /* Watch */ = {
+			isa = PBXGroup;
+			children = (
+				7930101C116DC94F8B8A5A41 /* App */,
+				CFE72CB25AA269B37D0EC5C4 /* Widget */,
+			);
+			path = Watch;
+			sourceTree = "<group>";
+		};
+		7233B7C12A7FEF7827825F1C /* Sources */ = {
+			isa = PBXGroup;
+			children = (
+				DE9F045FB132C4F7A1ECB0DF /* WatchComplication.swift */,
+			);
+			path = Sources;
+			sourceTree = "<group>";
+		};
 		751EC360C35636E3B028E581 /* Support */ = {
 			isa = PBXGroup;
 			children = (
@@ -189,6 +291,25 @@
 				292866B8300EA16EAA287C38 /* ParkingShortcuts.swift */,
 			);
 			path = Support;
+			sourceTree = "<group>";
+		};
+		7930101C116DC94F8B8A5A41 /* App */ = {
+			isa = PBXGroup;
+			children = (
+				8150D886A59CE7FE3D23A3E1 /* Resources */,
+				7F6C264A9535BEEC7C03BDC8 /* Sources */,
+			);
+			path = App;
+			sourceTree = "<group>";
+		};
+		7F6C264A9535BEEC7C03BDC8 /* Sources */ = {
+			isa = PBXGroup;
+			children = (
+				116DEFC469C49E39F3EE9F7C /* SmartParkingWatchApp.swift */,
+				E4D47D55861B7A1942E9B48B /* WatchModel.swift */,
+				6B3F35CD4928200DBB3138A1 /* WatchRootView.swift */,
+			);
+			path = Sources;
 			sourceTree = "<group>";
 		};
 		802ECF1E5E31E70A9CAC069A /* Widget */ = {
@@ -208,6 +329,14 @@
 			name = Frameworks;
 			sourceTree = "<group>";
 		};
+		8150D886A59CE7FE3D23A3E1 /* Resources */ = {
+			isa = PBXGroup;
+			children = (
+				D05C8F23A1559B68A5BB584E /* Assets.xcassets */,
+			);
+			path = Resources;
+			sourceTree = "<group>";
+		};
 		9735B5FBE84BCE5032DC163A /* Shared */ = {
 			isa = PBXGroup;
 			children = (
@@ -222,6 +351,7 @@
 		AFD658E41C0EBDA4F5941568 /* UI */ = {
 			isa = PBXGroup;
 			children = (
+				1E8FB9AC750DA057F556A874 /* ParkingEntry.swift */,
 				043464556D3CED520F0FD3FD /* Theme.swift */,
 			);
 			path = UI;
@@ -234,6 +364,14 @@
 				F0BB8B3AB337A6B867F07D93 /* Sources */,
 			);
 			path = App;
+			sourceTree = "<group>";
+		};
+		CFE72CB25AA269B37D0EC5C4 /* Widget */ = {
+			isa = PBXGroup;
+			children = (
+				7233B7C12A7FEF7827825F1C /* Sources */,
+			);
+			path = Widget;
 			sourceTree = "<group>";
 		};
 		D50AAC3FC87A2A191E9A13B8 /* Intents */ = {
@@ -251,6 +389,7 @@
 				6F38E80E50379B58C33FD250 /* Config */,
 				4DE33E29AB629B37D594133A /* Packages */,
 				9735B5FBE84BCE5032DC163A /* Shared */,
+				70A16776B2820EE3DFE028CA /* Watch */,
 				802ECF1E5E31E70A9CAC069A /* Widget */,
 				80DF2C54F432F70B2DC0E847 /* Frameworks */,
 				EC56AD477F0622673053240E /* Products */,
@@ -262,6 +401,8 @@
 			children = (
 				768DDFD137D6DC6920A7387B /* ParkingWidgetExtension.appex */,
 				611A4A43675686E0660C91E8 /* SmartParking.app */,
+				13238DBAB21A717AE72AA54C /* SmartParkingWatch.app */,
+				5D547AAD6C946935FBCC70D8 /* SmartParkingWatchWidgetExtension.appex */,
 			);
 			name = Products;
 			sourceTree = "<group>";
@@ -277,6 +418,7 @@
 				419703921FBD26523DBC5BAC /* NotificationManager.swift */,
 				1EEA443914B29D96645E64AB /* ParkingDetectionCoordinator.swift */,
 				0081E9A6BF67A5CD6292CEAA /* ParkingSessionManager.swift */,
+				EC50648C3B04910171A53E3D /* WatchSyncManager.swift */,
 				FE19E9BD31B9D09080A72B72 /* WidgetDataManager.swift */,
 			);
 			path = Services;
@@ -296,6 +438,28 @@
 /* End PBXGroup section */
 
 /* Begin PBXNativeTarget section */
+		1AC66EDC62CE33565643981A /* SmartParkingWatch */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = D88AA84127E7153432D4208A /* Build configuration list for PBXNativeTarget "SmartParkingWatch" */;
+			buildPhases = (
+				FB11758D7E2A11393D290837 /* Sources */,
+				01C2EA5E2CF6D6AC7F2B4DD7 /* Resources */,
+				0B3BF3CF0934DF4AF43D4005 /* Frameworks */,
+				3370298D9430264B46D4AAA2 /* Embed Foundation Extensions */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				EBB0288FB53B5B92D5A04BEF /* PBXTargetDependency */,
+			);
+			name = SmartParkingWatch;
+			packageProductDependencies = (
+				9CF33E270AA5EE52AF850B76 /* ParkingCore */,
+			);
+			productName = SmartParkingWatch;
+			productReference = 13238DBAB21A717AE72AA54C /* SmartParkingWatch.app */;
+			productType = "com.apple.product-type.application";
+		};
 		48D9989AE3559A98C33BF3D1 /* SmartParking */ = {
 			isa = PBXNativeTarget;
 			buildConfigurationList = CDB8E5C0F5B51BF107BBD891 /* Build configuration list for PBXNativeTarget "SmartParking" */;
@@ -304,11 +468,13 @@
 				8F2642D9D24432A2CBE715F5 /* Resources */,
 				03404268FB04293C8024EB0A /* Frameworks */,
 				0A3C7B56F239DE9033820F46 /* Embed Foundation Extensions */,
+				21BD407D5B7B730BA6C4E3B2 /* Embed Watch Content */,
 			);
 			buildRules = (
 			);
 			dependencies = (
 				3F04F1C5832E7C044367E335 /* PBXTargetDependency */,
+				079E4263552DF8C45F6AAD39 /* PBXTargetDependency */,
 			);
 			name = SmartParking;
 			packageProductDependencies = (
@@ -317,6 +483,25 @@
 			productName = SmartParking;
 			productReference = 611A4A43675686E0660C91E8 /* SmartParking.app */;
 			productType = "com.apple.product-type.application";
+		};
+		9723E2A31D33946A11BB8A3C /* SmartParkingWatchWidgetExtension */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = DDFCD790C05250E3A804FCF1 /* Build configuration list for PBXNativeTarget "SmartParkingWatchWidgetExtension" */;
+			buildPhases = (
+				DF95E25FA11401DB4922A8B3 /* Sources */,
+				6A411BEA71098EB891531E21 /* Frameworks */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = SmartParkingWatchWidgetExtension;
+			packageProductDependencies = (
+				BD440653D75A688A8B9825FF /* ParkingCore */,
+			);
+			productName = SmartParkingWatchWidgetExtension;
+			productReference = 5D547AAD6C946935FBCC70D8 /* SmartParkingWatchWidgetExtension.appex */;
+			productType = "com.apple.product-type.app-extension";
 		};
 		A74673DE12FCF7E656BD2109 /* ParkingWidgetExtension */ = {
 			isa = PBXNativeTarget;
@@ -344,9 +529,17 @@
 			isa = PBXProject;
 			attributes = {
 				BuildIndependentTargetsInParallel = YES;
-				LastUpgradeCheck = 1430;
+				LastUpgradeCheck = 1600;
 				TargetAttributes = {
+					1AC66EDC62CE33565643981A = {
+						DevelopmentTeam = "";
+						ProvisioningStyle = Automatic;
+					};
 					48D9989AE3559A98C33BF3D1 = {
+						DevelopmentTeam = "";
+						ProvisioningStyle = Automatic;
+					};
+					9723E2A31D33946A11BB8A3C = {
 						DevelopmentTeam = "";
 						ProvisioningStyle = Automatic;
 					};
@@ -357,7 +550,6 @@
 				};
 			};
 			buildConfigurationList = 068F429FC585BA5E95935F29 /* Build configuration list for PBXProject "SmartParking" */;
-			compatibilityVersion = "Xcode 14.0";
 			developmentRegion = en;
 			hasScannedForEncodings = 0;
 			knownRegions = (
@@ -370,16 +562,27 @@
 				5257E9F58D8D6D8D7255A88D /* XCLocalSwiftPackageReference "Packages/ParkingCore" */,
 			);
 			preferredProjectObjectVersion = 77;
+			productRefGroup = EC56AD477F0622673053240E /* Products */;
 			projectDirPath = "";
 			projectRoot = "";
 			targets = (
-				A74673DE12FCF7E656BD2109 /* ParkingWidgetExtension */,
 				48D9989AE3559A98C33BF3D1 /* SmartParking */,
+				A74673DE12FCF7E656BD2109 /* ParkingWidgetExtension */,
+				1AC66EDC62CE33565643981A /* SmartParkingWatch */,
+				9723E2A31D33946A11BB8A3C /* SmartParkingWatchWidgetExtension */,
 			);
 		};
 /* End PBXProject section */
 
 /* Begin PBXResourcesBuildPhase section */
+		01C2EA5E2CF6D6AC7F2B4DD7 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				27D97A4300FBC75FD57D3952 /* Assets.xcassets in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 		8F2642D9D24432A2CBE715F5 /* Resources */ = {
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
@@ -397,6 +600,7 @@
 			files = (
 				1C493DDFA31B4BC531780288 /* AppConfig.swift in Sources */,
 				EA164F68CC498938D5574F85 /* DemoData.swift in Sources */,
+				426E0590122F9A4E9354292F /* ParkingEntry.swift in Sources */,
 				04F170BF037913A137363B49 /* ParkingIntents.swift in Sources */,
 				0271B9816F9CD25F24C8CBDD /* ParkingWidget.swift in Sources */,
 				EC410C5E30401E523C23D3DF /* Theme.swift in Sources */,
@@ -424,6 +628,7 @@
 				C947A61CCA05A21D2F8B9424 /* NotificationManager.swift in Sources */,
 				B7814FBD746286290A2AF7CC /* OnboardingView.swift in Sources */,
 				8F2AC53BD8E81D33D5539856 /* ParkingDetectionCoordinator.swift in Sources */,
+				629D671EBCF263427C061217 /* ParkingEntry.swift in Sources */,
 				8457A0A490380DD082AB00F1 /* ParkingIntents.swift in Sources */,
 				A80DD00F36E49A35CFEF8F6E /* ParkingSessionManager.swift in Sources */,
 				81F3E207912BF768C01B4556 /* ParkingShortcuts.swift in Sources */,
@@ -432,19 +637,56 @@
 				9CE23166403D93E534F0F062 /* SmartParkingApp.swift in Sources */,
 				93468E9E507747F691B1B8FA /* Theme.swift in Sources */,
 				D274309F6909A63403D9B893 /* TraceChartView.swift in Sources */,
+				9A1E289564F33C77E62CF898 /* WatchSyncManager.swift in Sources */,
 				162016CF23A23B430DCD2B7C /* WidgetDataManager.swift in Sources */,
 				A645FC9718A5D06168974EF2 /* WidgetGalleryView.swift in Sources */,
 				34F3B4FC63E09E1988FF9A07 /* WidgetViews.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
+		DF95E25FA11401DB4922A8B3 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				F9612636ACF3DF050F7A51B3 /* AppConfig.swift in Sources */,
+				5597DB54F75452D1C641973C /* DemoData.swift in Sources */,
+				80655211A2BB6FF23C6253E7 /* ParkingEntry.swift in Sources */,
+				8274E812FA6A55443F02F689 /* Theme.swift in Sources */,
+				1249B38284311575833C26C4 /* WatchComplication.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		FB11758D7E2A11393D290837 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				69CFC2AAB6539DC9992523AD /* AppConfig.swift in Sources */,
+				8B5B13D20CD191CF4DF4A74E /* DemoData.swift in Sources */,
+				5D65F3BDBDE2C9368AF2C53A /* ParkingEntry.swift in Sources */,
+				7EB2E6F719F3004D4A622876 /* SmartParkingWatchApp.swift in Sources */,
+				13CA304B3C7D3C666874C7B2 /* Theme.swift in Sources */,
+				FC86F9B9DDAA1BF72ABEB574 /* WatchModel.swift in Sources */,
+				7ADC9620E8B46F0DBD61FD12 /* WatchRootView.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 /* End PBXSourcesBuildPhase section */
 
 /* Begin PBXTargetDependency section */
+		079E4263552DF8C45F6AAD39 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 1AC66EDC62CE33565643981A /* SmartParkingWatch */;
+			targetProxy = A70E61B1D27F22E2E9EF6828 /* PBXContainerItemProxy */;
+		};
 		3F04F1C5832E7C044367E335 /* PBXTargetDependency */ = {
 			isa = PBXTargetDependency;
 			target = A74673DE12FCF7E656BD2109 /* ParkingWidgetExtension */;
 			targetProxy = BC0693633E2714DE9671923C /* PBXContainerItemProxy */;
+		};
+		EBB0288FB53B5B92D5A04BEF /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 9723E2A31D33946A11BB8A3C /* SmartParkingWatchWidgetExtension */;
+			targetProxy = 2D782695C8A0F127F14260A9 /* PBXContainerItemProxy */;
 		};
 /* End PBXTargetDependency section */
 
@@ -522,13 +764,30 @@
 				MTL_ENABLE_DEBUG_INFO = NO;
 				MTL_FAST_MATH = YES;
 				PRODUCT_NAME = "$(TARGET_NAME)";
-				SDKROOT = iphoneos;
 				SWIFT_COMPILATION_MODE = wholemodule;
 				SWIFT_OPTIMIZATION_LEVEL = "-O";
 				SWIFT_VERSION = 5.0;
 				TARGETED_DEVICE_FAMILY = 1;
+				WATCHOS_DEPLOYMENT_TARGET = 10.0;
 			};
 			name = Release;
+		};
+		4DB61D64FD1F9F93C7361E3C /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_ENTITLEMENTS = Watch/App/SmartParkingWatch.entitlements;
+				ENABLE_PREVIEWS = YES;
+				INFOPLIST_FILE = Watch/App/Info.plist;
+				PRODUCT_BUNDLE_IDENTIFIER = "$(BUNDLE_ID_PREFIX).smartparking.watchkitapp";
+				PRODUCT_NAME = SmartParkingWatch;
+				SDKROOT = watchos;
+				SKIP_INSTALL = YES;
+				TARGETED_DEVICE_FAMILY = 4;
+				WATCHOS_DEPLOYMENT_TARGET = 10.0;
+			};
+			name = Debug;
 		};
 		500368AA88DBC93B031601C1 /* Debug */ = {
 			isa = XCBuildConfiguration;
@@ -591,11 +850,11 @@
 				MTL_FAST_MATH = YES;
 				ONLY_ACTIVE_ARCH = YES;
 				PRODUCT_NAME = "$(TARGET_NAME)";
-				SDKROOT = iphoneos;
 				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
 				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
 				SWIFT_VERSION = 5.0;
 				TARGETED_DEVICE_FAMILY = 1;
+				WATCHOS_DEPLOYMENT_TARGET = 10.0;
 			};
 			name = Debug;
 		};
@@ -658,6 +917,63 @@
 			};
 			name = Debug;
 		};
+		CB020F158D2A10CC928A6761 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_ENTITLEMENTS = Watch/Widget/SmartParkingWatchWidget.entitlements;
+				ENABLE_PREVIEWS = YES;
+				INFOPLIST_FILE = Watch/Widget/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = "$(BUNDLE_ID_PREFIX).smartparking.watchkitapp.widget";
+				PRODUCT_NAME = SmartParkingWatchWidgetExtension;
+				SDKROOT = watchos;
+				SKIP_INSTALL = YES;
+				TARGETED_DEVICE_FAMILY = 4;
+				WATCHOS_DEPLOYMENT_TARGET = 10.0;
+			};
+			name = Release;
+		};
+		DA64FEFBE649E202DF5BA819 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_ENTITLEMENTS = Watch/Widget/SmartParkingWatchWidget.entitlements;
+				ENABLE_PREVIEWS = YES;
+				INFOPLIST_FILE = Watch/Widget/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = "$(BUNDLE_ID_PREFIX).smartparking.watchkitapp.widget";
+				PRODUCT_NAME = SmartParkingWatchWidgetExtension;
+				SDKROOT = watchos;
+				SKIP_INSTALL = YES;
+				TARGETED_DEVICE_FAMILY = 4;
+				WATCHOS_DEPLOYMENT_TARGET = 10.0;
+			};
+			name = Debug;
+		};
+		EA9B2AA1B078495A627B0CA0 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_ENTITLEMENTS = Watch/App/SmartParkingWatch.entitlements;
+				ENABLE_PREVIEWS = YES;
+				INFOPLIST_FILE = Watch/App/Info.plist;
+				PRODUCT_BUNDLE_IDENTIFIER = "$(BUNDLE_ID_PREFIX).smartparking.watchkitapp";
+				PRODUCT_NAME = SmartParkingWatch;
+				SDKROOT = watchos;
+				SKIP_INSTALL = YES;
+				TARGETED_DEVICE_FAMILY = 4;
+				WATCHOS_DEPLOYMENT_TARGET = 10.0;
+			};
+			name = Release;
+		};
 /* End XCBuildConfiguration section */
 
 /* Begin XCConfigurationList section */
@@ -688,6 +1004,24 @@
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Debug;
 		};
+		D88AA84127E7153432D4208A /* Build configuration list for PBXNativeTarget "SmartParkingWatch" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				4DB61D64FD1F9F93C7361E3C /* Debug */,
+				EA9B2AA1B078495A627B0CA0 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		DDFCD790C05250E3A804FCF1 /* Build configuration list for PBXNativeTarget "SmartParkingWatchWidgetExtension" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				DA64FEFBE649E202DF5BA819 /* Debug */,
+				CB020F158D2A10CC928A6761 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
 /* End XCConfigurationList section */
 
 /* Begin XCLocalSwiftPackageReference section */
@@ -698,7 +1032,15 @@
 /* End XCLocalSwiftPackageReference section */
 
 /* Begin XCSwiftPackageProductDependency section */
+		9CF33E270AA5EE52AF850B76 /* ParkingCore */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = ParkingCore;
+		};
 		AE262267271CD7A54F4BCC87 /* ParkingCore */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = ParkingCore;
+		};
+		BD440653D75A688A8B9825FF /* ParkingCore */ = {
 			isa = XCSwiftPackageProductDependency;
 			productName = ParkingCore;
 		};
